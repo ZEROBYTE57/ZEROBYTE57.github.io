@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24T08:49:04+00:00",
+ "updated": "2026-11-24T21:59:37+00:00",
  "profiles": {
   "github": "ZEROBYTE57",
   "leetcode": "VOIDSORROW",
@@ -1522,8 +1522,8 @@
   "hard": 1,
   "totalEasy": 978,
   "totalMedium": 2152,
-  "totalHard": 993,
-  "ranking": 3625323
+  "totalHard": 994,
+  "ranking": 3626552
  },
  "gfg": {
   "solved": 26,
