@@ -1,18 +1,30 @@
 {
- "updated": "2026-11-24T21:59:41+00:00",
+ "updated": "2026-11-25T07:24:49+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 0,
+  "state": 1,
   "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 22,
-  "totalHours": 125.6,
+  "totalHours": 126.0,
   "linuxHours": 2.6,
-  "recentHours": 0.0,
-  "recent": [],
+  "recentHours": 0.3,
+  "recent": [
+   {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 0.3,
+    "last": 1795585832,
+    "hours2w": 0.3,
+    "ach": [
+     0,
+     51
+    ]
+   }
+  ],
   "top": [
    {
     "appid": 1091500,
@@ -233,6 +245,16 @@
     ]
    },
    {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 0.3,
+    "last": 1795585832,
+    "ach": [
+     0,
+     51
+    ]
+   },
+   {
     "appid": 332950,
     "name": "Dark Deception",
     "hours": 0.2,
@@ -271,12 +293,6 @@
     "last": null
    },
    {
-    "appid": 1174180,
-    "name": "Red Dead Redemption 2",
-    "hours": 0.0,
-    "last": null
-   },
-   {
     "appid": 1593500,
     "name": "God of War",
     "hours": 0.0,
@@ -291,9 +307,9 @@
   ],
   "achievements": {
    "unlocked": 67,
-   "total": 1061,
+   "total": 1112,
    "perfect": 1,
-   "games": 15,
+   "games": 16,
    "latest": {
     "name": "Pacifist",
     "game": "PUBG: BATTLEGROUNDS",
