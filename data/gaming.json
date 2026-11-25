@@ -1,26 +1,26 @@
 {
- "updated": "2026-11-25T07:24:49+00:00",
+ "updated": "2026-11-25T21:12:47+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 1,
+  "state": 0,
   "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 22,
-  "totalHours": 126.0,
+  "totalHours": 130.4,
   "linuxHours": 2.6,
-  "recentHours": 0.3,
+  "recentHours": 4.8,
   "recent": [
    {
     "appid": 1174180,
     "name": "Red Dead Redemption 2",
-    "hours": 0.3,
-    "last": 1795585832,
-    "hours2w": 0.3,
+    "hours": 4.8,
+    "last": 1795628543,
+    "hours2w": 4.8,
     "ach": [
-     0,
+     2,
      51
     ]
    }
@@ -189,6 +189,16 @@
     ]
    },
    {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 4.8,
+    "last": 1795628543,
+    "ach": [
+     2,
+     51
+    ]
+   },
+   {
     "appid": 230410,
     "name": "Warframe",
     "hours": 4.2,
@@ -245,16 +255,6 @@
     ]
    },
    {
-    "appid": 1174180,
-    "name": "Red Dead Redemption 2",
-    "hours": 0.3,
-    "last": 1795585832,
-    "ach": [
-     0,
-     51
-    ]
-   },
-   {
     "appid": 332950,
     "name": "Dark Deception",
     "hours": 0.2,
@@ -306,15 +306,15 @@
    }
   ],
   "achievements": {
-   "unlocked": 67,
+   "unlocked": 69,
    "total": 1112,
    "perfect": 1,
    "games": 16,
    "latest": {
-    "name": "Pacifist",
-    "game": "PUBG: BATTLEGROUNDS",
-    "appid": 578080,
-    "time": 1790676516
+    "name": "Back in the Mud",
+    "game": "Red Dead Redemption 2",
+    "appid": 1174180,
+    "time": 1795627455
    }
   },
   "source": "steam-api"
