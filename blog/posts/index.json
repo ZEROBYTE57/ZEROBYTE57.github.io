@@ -7,7 +7,12 @@
    "machine-learning",
    "deep-learning",
    "llms",
-   "statistics"
+   "statistics",
+   "evaluation",
+   "computer-vision",
+   "nlp",
+   "rag",
+   "agents"
   ],
   "related": [
    "llm-preference"
@@ -29,7 +34,12 @@
   "tags": [
    "machine-learning",
    "llms",
-   "linux"
+   "linux",
+   "nlp",
+   "computer-vision",
+   "rag",
+   "nvidia",
+   "laptop"
   ],
   "related": [
    "llm-preference"
@@ -48,9 +58,11 @@
   "date": "2026-11-08",
   "tags": [
    "machine-learning",
+   "deep-learning",
    "gnn",
    "medical-imaging",
-   "research"
+   "research",
+   "evaluation"
   ],
   "related": [
    "cxb"
@@ -72,7 +84,10 @@
    "linux",
    "fedora",
    "kernel",
-   "nvidia"
+   "nvidia",
+   "secure-boot",
+   "laptop",
+   "schedulers"
   ],
   "related": [],
   "summary": "A start-to-finish guide to running the CachyOS kernel on Fedora with Secure Boot on and the NVIDIA driver signed, based on what worked on my ROG laptop.",
@@ -93,7 +108,10 @@
    "linux",
    "fedora",
    "laptop",
-   "nvidia"
+   "nvidia",
+   "kernel",
+   "secure-boot",
+   "schedulers"
   ],
   "related": [],
   "summary": "Notes from three months of running Fedora 43 and 44 on an ROG Strix G16, covering audio, power, the CachyOS kernel, NVIDIA under Secure Boot, and the mistakes that broke things.",
@@ -115,7 +133,8 @@
    "linux",
    "fedora",
    "nvidia",
-   "games"
+   "games",
+   "laptop"
   ],
   "related": [],
   "summary": "How I get games and apps onto the RTX 4060 instead of the Intel iGPU on Fedora, with supergfxctl, PRIME offload and per-app fixes for Steam, DaVinci Resolve, Kdenlive and VLC.",
@@ -135,7 +154,9 @@
    "linux",
    "fedora",
    "nvidia",
-   "secure-boot"
+   "secure-boot",
+   "kernel",
+   "laptop"
   ],
   "related": [],
   "summary": "Three ways the NVIDIA driver broke on my Fedora laptop with Secure Boot, what caused each one, and the purge-and-rebuild fix that worked.",
@@ -155,7 +176,9 @@
    "linux",
    "fedora",
    "kernel",
-   "schedulers"
+   "schedulers",
+   "games",
+   "laptop"
   ],
   "related": [],
   "summary": "An overview of Linux CPU schedulers (EEVDF, BORE, BMQ and sched-ext), which one suits which workload, and how to run sched-ext schedulers on Fedora with scxctl.",

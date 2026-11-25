@@ -1,7 +1,7 @@
 ---
 title: When NVIDIA breaks under Secure Boot on Fedora
 date: 2026-11-05
-tags: [linux, fedora, nvidia, secure-boot]
+tags: [linux, fedora, nvidia, secure-boot, kernel, laptop]
 related: []
 series: Linux on a ROG laptop
 part: 3

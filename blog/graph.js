@@ -37,9 +37,15 @@
     const links = opts.links.map((l) => ({ s: byId.get(l.source), t: byId.get(l.target) })).filter((l) => l.s && l.t);
     links.forEach((l) => { l.s.deg++; l.t.deg++; });
     links.forEach((l) => { l.strength = 1 / Math.min(l.s.deg, l.t.deg); l.bias = l.s.deg / (l.s.deg + l.t.deg); });
+    // Two kinds of link: between pieces of writing (article, project, note) and from writing to a topic. Topic links are
+    // shorter (topics settle close to what they tag) and drawn fainter; writing-to-writing links are longer and firmer,
+    // so the structure of your work reads first and the many topic links stay in the background.
+    links.forEach((l) => { l.topic = l.s.type === "tag" || l.t.type === "tag"; l.len = l.topic ? 0.85 : 1.2; });
     const nbrs = new Map(nodes.map((n) => [n, new Set()]));
     links.forEach((l) => { nbrs.get(l.s).add(l.t); nbrs.get(l.t).add(l.s); });
-    nodes.forEach((n) => (n.r = (n.type === "tag" ? 1.6 : 2) + Math.sqrt(n.deg)));   // Quartz: 2 + sqrt(links)
+    // Size: grows gently with the number of links, within a narrow band per kind, so a busy topic never outgrows an
+    // article and no node dominates (was 2 + sqrt(links) for everything, which made some topics the biggest dots).
+    nodes.forEach((n) => (n.r = n.type === "tag" ? Math.min(3.6, 1.8 + 0.35 * Math.sqrt(n.deg)) : Math.min(7.5, 3.2 + 0.7 * Math.sqrt(n.deg))));
     let focus = opts.focus ? byId.get(opts.focus) : null;
     const shown = (n) => !n.hidden;
 
@@ -84,7 +90,7 @@
         if (!shown(lk.s) || !shown(lk.t)) continue;
         let x = lk.t.x + lk.t.vx - lk.s.x - lk.s.vx, y = lk.t.y + lk.t.vy - lk.s.y - lk.s.vy;
         let l = Math.sqrt(x * x + y * y) || 1e-3;
-        l = ((l - cfg.linkDistance) / l) * alpha * lk.strength;
+        l = ((l - cfg.linkDistance * lk.len) / l) * alpha * lk.strength;
         x *= l; y *= l;
         lk.t.vx -= x * lk.bias; lk.t.vy -= y * lk.bias;
         lk.s.vx += x * (1 - lk.bias); lk.s.vy += y * (1 - lk.bias);
@@ -95,7 +101,7 @@
       for (let i = 0; i < vis.length; i++) {
         const a = vis[i];
         for (let j = i + 1; j < vis.length; j++) {
-          const b = vis[j], r = a.r + b.r + 4;
+          const b = vis[j], r = a.r + b.r + (a.type === "tag" && b.type === "tag" ? 4 : 7);   // a little more room around writing
           let dx = b.x + b.vx - a.x - a.vx, dy = b.y + b.vy - a.y - a.vy, l = dx * dx + dy * dy;
           if (l >= r * r) continue;
           l = Math.sqrt(l) || 1e-3;
@@ -194,9 +200,9 @@
       for (const lk of links) {
         if (!shown(lk.s) || !shown(lk.t)) continue;
         const on = active && (lk.s === active || lk.t === active);
-        ctx.globalAlpha = Math.min(lk.s.fade, lk.t.fade) * (on ? 1 : 0.9);
+        ctx.globalAlpha = Math.min(lk.s.fade, lk.t.fade) * (on ? 1 : lk.topic ? 0.5 : 0.95);
         ctx.strokeStyle = on ? colors.lineActive : colors.line;
-        ctx.lineWidth = on ? 1.5 : 1;
+        ctx.lineWidth = on ? 1.6 : lk.topic ? 0.8 : 1.2; ctx.lineCap = "round";
         const [x1, y1] = toScreen(lk.s), [x2, y2] = toScreen(lk.t);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       }
@@ -208,13 +214,14 @@
         const depth = FLOAT ? 0.82 + n.z * 0.18 : 1;                  // far nodes a touch smaller and softer
         const r = n.r * nodeScale * depth * (n === active ? 1.25 : 1);
         if (n.type !== "tag") {                                         // soft glow halo
-          ctx.globalAlpha = n.fade * (n === active || n === focus ? 0.32 : 0.16) * depth;
-          ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, Math.PI * 2); ctx.fillStyle = colorOf(n); ctx.fill();
+          ctx.globalAlpha = n.fade * (n === active || n === focus ? 0.3 : 0.14) * depth;
+          ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, Math.PI * 2); ctx.fillStyle = colorOf(n); ctx.fill();
         }
         ctx.globalAlpha = n.fade * (FLOAT ? 0.75 + n.z * 0.25 : 1);
         if (n === focus) { ctx.beginPath(); ctx.arc(x, y, r + 4, 0, Math.PI * 2); ctx.strokeStyle = colors.current; ctx.lineWidth = 1.5; ctx.stroke(); }
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fillStyle = colorOf(n); ctx.fill();
+        if (n.type !== "tag") { ctx.lineWidth = 1.5; ctx.strokeStyle = colors.bg; ctx.stroke(); }   // a fine edge in the background colour
       }
       // signal pulses travelling along the hovered node's links
       for (const p of pulses) {

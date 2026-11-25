@@ -19,9 +19,12 @@
       if (cur && cur !== el) { reset(cur); cur = null; }
       if (!el || skip(el)) return;
       const r = el.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-      const max = 7 * Math.min(1, 420 / r.width) + 1.5 * Math.min(1, 300 / r.height);
+      // How far it tips, per axis: as before, but never so far that an edge lifts more than about 22px, and the article
+      // sidebar's tiles (tall and narrow, read while scrolling) only gently.
+      const max = 7 * Math.min(1, 420 / r.width) + 1.5 * Math.min(1, 300 / r.height), calm = el.matches(".side-tile") ? .4 : 1;
+      const deg = (len) => Math.min(max, Math.atan(22 / (len / 2)) * 180 / Math.PI) * calm, ry = deg(r.width), rx = deg(r.height);
       cur = el; el.classList.add("d3-on");
-      el.style.transform = `perspective(900px) rotateX(${(-ny * max).toFixed(2)}deg) rotateY(${(nx * max).toFixed(2)}deg) translateZ(6px)`;
+      el.style.transform = `perspective(900px) rotateX(${(-ny * rx).toFixed(2)}deg) rotateY(${(nx * ry).toFixed(2)}deg) translateZ(${r.height > 500 ? 2 : 6}px)`;
       el.style.setProperty("--gx", `${(nx + .5) * 100}%`); el.style.setProperty("--gy", `${(ny + .5) * 100}%`);
     }, { passive: true });
     document.addEventListener("pointerleave", () => { if (cur) { reset(cur); cur = null; } });

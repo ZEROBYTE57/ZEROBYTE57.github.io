@@ -1,7 +1,7 @@
 ---
 title: Evaluation metrics in ML, deep learning, LLMs and agents
 date: 2026-11-20
-tags: [machine-learning, deep-learning, llms, statistics]
+tags: [machine-learning, deep-learning, llms, statistics, evaluation, computer-vision, nlp, rag, agents]
 related: [llm-preference]
 summary: A reference guide to the metrics and statistical tests used across AI, from classification and regression to vision, speech, LLMs, RAG, agents and MCP tool use, with when to use each one.
 ---

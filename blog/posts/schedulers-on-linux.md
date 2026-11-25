@@ -1,7 +1,7 @@
 ---
 title: Schedulers on Linux
 date: 2026-11-05
-tags: [linux, fedora, kernel, schedulers]
+tags: [linux, fedora, kernel, schedulers, games, laptop]
 related: []
 series: Linux on a ROG laptop
 part: 4

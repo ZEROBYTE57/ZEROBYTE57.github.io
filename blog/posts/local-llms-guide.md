@@ -1,7 +1,7 @@
 ---
 title: Running LLMs locally, a practical guide
 date: 2026-11-12
-tags: [machine-learning, llms, linux]
+tags: [machine-learning, llms, linux, nlp, computer-vision, rag, nvidia, laptop]
 related: [llm-preference]
 summary: How to run open-weight language, vision, speech and image models on your own machine. Covers the tools, how much hardware you need, settings like temperature, the best models right now, fake models to avoid, and what changed in 2026.
 ---

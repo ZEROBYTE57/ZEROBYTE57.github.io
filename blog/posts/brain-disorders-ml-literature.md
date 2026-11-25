@@ -1,7 +1,7 @@
 ---
 title: Machine learning for brain disorders, where the current research leads to.
 date: 2026-11-08
-tags: [machine-learning, gnn, medical-imaging, research]
+tags: [machine-learning, deep-learning, gnn, medical-imaging, research, evaluation]
 related: [cxb]
 summary: A short review of how graph neural networks and other models are used to study autism, ADHD, depression and schizophrenia from brain scans, how well they work, and where the field still falls short.
 ---

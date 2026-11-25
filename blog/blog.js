@@ -139,19 +139,28 @@
         tag = postTags.includes(t) ? t : "all";
         filters.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tag === tag)));
         g.setFocus(tag === "all" || tag === "saved" ? null : "tag:" + tag);
+        // the address shows the topic too, so a filtered list can be shared or bookmarked
+        history.replaceState(null, "", tag === "all" ? location.pathname : `?tag=${encodeURIComponent(tag)}`);
         render();
       }
       function render() {
         const q = $("#search").value.trim().toLowerCase();
         const shown = posts.filter((p) => (tag === "all" || (tag === "saved" ? saved.includes(p.slug) : p.tags.includes(tag))) && (!q || `${p.title} ${p.summary} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
+        // Each card opens its article (the title's link covers the whole card), and its topic chips are links of their
+        // own: a chip filters the list to that topic, like the buttons above.
         $("#posts").replaceChildren(...shown.map((p) => {
-          const a = Object.assign(el("a", "tile post-card"), { href: `post.html?p=${encodeURIComponent(p.slug)}` });
+          const a = el("article", "tile post-card"), link = Object.assign(el("a", "card-link", p.title), { href: `post.html?p=${encodeURIComponent(p.slug)}` });
           const t = el("time", null, fmtDate(p.date)); t.dateTime = p.date;
-          const body = el("div"); body.append(el("h3", null, p.title));
-          if (saved.includes(p.slug)) { a.classList.add("is-saved"); body.firstChild.append(el("span", "saved-star", " ★")); }
+          const h = el("h3"); h.append(link); const body = el("div"); body.append(h);
+          if (saved.includes(p.slug)) { a.classList.add("is-saved"); h.append(el("span", "saved-star", " ★")); }
           if (p.summary) body.append(el("p", null, p.summary));
           const chips = el("ul", "chips");
-          p.tags.forEach((x) => chips.append(el("li", null, "#" + x)));
+          p.tags.forEach((x) => {
+            const c = Object.assign(el("a", null, "#" + x), { href: `?tag=${encodeURIComponent(x)}`, title: `All articles on ${x}` });
+            if (x === tag) c.setAttribute("aria-current", "true");
+            c.addEventListener("click", (e) => { e.preventDefault(); setTag(x); filters.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+            const li = el("li", "chip-tag"); li.append(c); chips.append(li);
+          });
           const refs = [...new Set([...(p.related || []), ...(p.links || [])])];
           refs.filter((x) => projById[x]).forEach((x) => chips.append(el("li", "chip-proj", "◆ " + shortTitle(projById[x].title))));
           const nNotes = refs.filter((x) => noteById[x]).length;
@@ -341,14 +350,57 @@
           build($("#toc")); build($("#tocM"));
           $("#tocTile").hidden = false; $("#tocMobile").hidden = false;
           $("#tocM").addEventListener("click", (e) => { if (e.target.closest("a")) $("#tocMobile").open = false; });
-          // Highlight the last heading scrolled past (or the first one near the top of the article).
-          const links = [...document.querySelectorAll(".toc a")];
-          let ticking = false;
+          // Highlight the last heading scrolled past (or the first one near the top of the article). In the sidebar the
+          // cyan pill slides to sit beside that entry, and the list scrolls (inside its tile, never the page) to keep
+          // that entry in view.
+          const links = [...document.querySelectorAll(".toc a")], side = $("#toc"), sideLinks = [...side.querySelectorAll("a")];
+          side.classList.add("tm");
+          let ticking = false, lastCur = null, dragging = false;
+          // The cyan line works as the article's scrollbar: press anywhere on it and drag. The point under the pointer
+          // picks the section (the entry beside it) and how far into that section to go.
+          const rail = el("span", "toc-rail"); rail.setAttribute("aria-hidden", "true"); side.append(rail);
+          // Sub-sections get their own inner line, branching off the main line beside their parent entry with a smooth
+          // curve (drawn as an SVG under the list); the pill moves onto whichever line its entry belongs to.
+          const NS = "http://www.w3.org/2000/svg", tree = document.createElementNS(NS, "svg"), MAIN = 6.5, INNER = 22.5, groups = [];
+          tree.setAttribute("class", "toc-tree"); tree.setAttribute("aria-hidden", "true"); side.prepend(tree);
+          { let parent = null, g = null; sideLinks.forEach((a) => { if (a.parentElement.classList.contains("lvl3")) { if (!g) groups.push((g = { parent, kids: [] })); g.kids.push(a); } else { parent = a; g = null; } }); }
+          const drawTree = () => {
+            tree.setAttribute("width", side.clientWidth); tree.setAttribute("height", side.scrollHeight); tree.replaceChildren();
+            groups.forEach((gr) => { const y0 = gr.parent ? gr.parent.offsetTop + gr.parent.offsetHeight - 3 : gr.kids[0].offsetTop,   // branch off just below the parent's words, not through them
+                last = gr.kids[gr.kids.length - 1], y1 = last.offsetTop + last.offsetHeight / 2;
+              gr.path = document.createElementNS(NS, "path"); gr.path.setAttribute("d", `M${MAIN} ${y0} Q${INNER} ${y0} ${INNER} ${y0 + 9} L${INNER} ${y1}`); tree.append(gr.path); });
+          };
+          const fitRail = () => { rail.style.height = side.scrollHeight + "px"; drawTree(); };
+          const pageY = (n) => n.getBoundingClientRect().top + scrollY;
+          const seek = (clientY) => {
+            const box = side.getBoundingClientRect();
+            if (clientY > box.bottom - 24) side.scrollTop += 10; else if (clientY < box.top + 24) side.scrollTop -= 10;   // past the visible part: the list follows
+            const y = clientY - box.top + side.scrollTop;
+            let k = sideLinks.findIndex((a) => a.offsetTop + a.offsetHeight > y); if (k < 0) k = sideLinks.length - 1;
+            const a = sideLinks[k], f = Math.max(0, Math.min(1, (y - a.offsetTop) / a.offsetHeight));
+            const from = pageY(heads[k]), to = heads[k + 1] ? pageY(heads[k + 1]) : pageY($("#article")) + $("#article").offsetHeight;
+            scrollTo({ top: from - 129 + f * (to - from), behavior: "instant" });
+          };
+          rail.addEventListener("pointerdown", (e) => { dragging = true; side.classList.add("dragging"); rail.setPointerCapture(e.pointerId); seek(e.clientY); e.preventDefault(); });
+          rail.addEventListener("pointermove", (e) => { if (dragging) seek(e.clientY); });
+          const stop = () => { dragging = false; side.classList.remove("dragging"); };
+          rail.addEventListener("pointerup", stop); rail.addEventListener("pointercancel", stop);
+          fitRail(); if ("ResizeObserver" in window) new ResizeObserver(fitRail).observe(side);
           const update = () => {
             ticking = false;
-            let cur = heads[0];
-            for (const h of heads) { if (h.getBoundingClientRect().top < 130) cur = h; else break; }
+            let cur = heads[0], i = 0;
+            for (let k = 0; k < heads.length; k++) { if (heads[k].getBoundingClientRect().top < 130) { cur = heads[k]; i = k; } else break; }
             links.forEach((a) => a.classList.toggle("active", a.dataset.target === cur.id));
+            const a = sideLinks[i]; if (!a || !a.offsetHeight) return;
+            const h = Math.max(14, a.offsetHeight - 8);   // the pill covers the entry's text (its lines, not the padding)
+            const sub = a.parentElement.classList.contains("lvl3");
+            side.style.setProperty("--tm-top", a.offsetTop + (a.offsetHeight - h) / 2 + "px"); side.style.setProperty("--tm-h", h + "px");
+            side.style.setProperty("--tm-x", (sub ? INNER : MAIN) - 3 + "px");   // centred on its line: the main one, or a sub-section's inner one
+            groups.forEach((gr) => gr.path && gr.path.classList.toggle("on", gr.parent === a || gr.kids.includes(a)));   // the branch you're in lights up
+            if (cur !== lastCur && !dragging) {
+              lastCur = cur;
+              if (side.scrollHeight > side.clientHeight) side.scrollTo({ top: Math.max(0, a.offsetTop - side.clientHeight * .35), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            }
           };
           addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
           update();

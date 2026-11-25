@@ -1,7 +1,7 @@
 ---
 title: CachyOS kernel on Fedora with signed NVIDIA drivers
 date: 2026-11-05
-tags: [linux, fedora, kernel, nvidia]
+tags: [linux, fedora, kernel, nvidia, secure-boot, laptop, schedulers]
 related: []
 series: Linux on a ROG laptop
 part: 5

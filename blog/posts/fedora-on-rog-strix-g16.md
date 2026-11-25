@@ -1,7 +1,7 @@
 ---
 title: Fedora on an ASUS ROG Strix G16
 date: 2026-11-05
-tags: [linux, fedora, laptop, nvidia]
+tags: [linux, fedora, laptop, nvidia, kernel, secure-boot, schedulers]
 related: []
 series: Linux on a ROG laptop
 part: 1

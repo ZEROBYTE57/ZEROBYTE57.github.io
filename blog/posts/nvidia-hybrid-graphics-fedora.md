@@ -1,7 +1,7 @@
 ---
 title: NVIDIA hybrid graphics on a ROG laptop with Fedora
 date: 2026-11-05
-tags: [linux, fedora, nvidia, games]
+tags: [linux, fedora, nvidia, games, laptop]
 related: []
 series: Linux on a ROG laptop
 part: 2
