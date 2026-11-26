@@ -1,24 +1,24 @@
 {
- "updated": "2026-11-25T21:12:47+00:00",
+ "updated": "2026-11-26T07:13:53+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 0,
+  "state": 3,
   "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 22,
-  "totalHours": 130.4,
+  "totalHours": 132.6,
   "linuxHours": 2.6,
-  "recentHours": 4.8,
+  "recentHours": 7.0,
   "recent": [
    {
     "appid": 1174180,
     "name": "Red Dead Redemption 2",
-    "hours": 4.8,
-    "last": 1795628543,
-    "hours2w": 4.8,
+    "hours": 7.0,
+    "last": 1795674203,
+    "hours2w": 7.0,
     "ach": [
      2,
      51
@@ -191,8 +191,8 @@
    {
     "appid": 1174180,
     "name": "Red Dead Redemption 2",
-    "hours": 4.8,
-    "last": 1795628543,
+    "hours": 7.0,
+    "last": 1795674203,
     "ach": [
      2,
      51
