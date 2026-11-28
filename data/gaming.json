@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T06:42:59+00:00",
+ "updated": "2026-11-28T19:38:49+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -9,9 +9,9 @@
   "level": 10,
   "since": 2021,
   "gameCount": 24,
-  "totalHours": 135.2,
+  "totalHours": 136.3,
   "linuxHours": 2.6,
-  "recentHours": 9.6,
+  "recentHours": 10.7,
   "recent": [
    {
     "appid": 1174180,
@@ -27,20 +27,20 @@
    {
     "appid": 2767030,
     "name": "Marvel Rivals",
-    "hours": 1.2,
-    "last": 1795771500,
-    "hours2w": 1.2,
+    "hours": 1.6,
+    "last": 1795882419,
+    "hours2w": 1.6,
     "ach": [
-     0,
+     1,
      49
     ]
    },
    {
     "appid": 2807960,
     "name": "Battlefield™ 6",
-    "hours": 0.4,
-    "last": 1795754871,
-    "hours2w": 0.4,
+    "hours": 1.1,
+    "last": 1795878341,
+    "hours2w": 1.1,
     "ach": [
      0,
      53
@@ -249,11 +249,21 @@
    {
     "appid": 2767030,
     "name": "Marvel Rivals",
-    "hours": 1.2,
-    "last": 1795771500,
+    "hours": 1.6,
+    "last": 1795882419,
+    "ach": [
+     1,
+     49
+    ]
+   },
+   {
+    "appid": 2807960,
+    "name": "Battlefield™ 6",
+    "hours": 1.1,
+    "last": 1795878341,
     "ach": [
      0,
-     49
+     53
     ]
    },
    {
@@ -284,16 +294,6 @@
     "ach": [
      2,
      60
-    ]
-   },
-   {
-    "appid": 2807960,
-    "name": "Battlefield™ 6",
-    "hours": 0.4,
-    "last": 1795754871,
-    "ach": [
-     0,
-     53
     ]
    },
    {
@@ -348,15 +348,15 @@
    }
   ],
   "achievements": {
-   "unlocked": 70,
+   "unlocked": 71,
    "total": 1214,
    "perfect": 1,
    "games": 18,
    "latest": {
-    "name": "Trusty Steed",
-    "game": "Red Dead Redemption 2",
-    "appid": 1174180,
-    "time": 1795759681
+    "name": "Onslaught!",
+    "game": "Marvel Rivals",
+    "appid": 2767030,
+    "time": 1795881594
    }
   },
   "source": "steam-api"
