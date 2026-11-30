@@ -1,17 +1,17 @@
 {
- "updated": "2026-11-29T20:00:47+00:00",
+ "updated": "2026-11-30T06:43:39+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 0,
+  "state": 3,
   "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 24,
-  "totalHours": 136.3,
+  "totalHours": 136.9,
   "linuxHours": 2.6,
-  "recentHours": 10.7,
+  "recentHours": 11.2,
   "recent": [
    {
     "appid": 1174180,
@@ -25,6 +25,17 @@
     ]
    },
    {
+    "appid": 2807960,
+    "name": "Battlefield™ 6",
+    "hours": 1.6,
+    "last": 1796014015,
+    "hours2w": 1.6,
+    "ach": [
+     1,
+     53
+    ]
+   },
+   {
     "appid": 2767030,
     "name": "Marvel Rivals",
     "hours": 1.6,
@@ -33,17 +44,6 @@
     "ach": [
      1,
      49
-    ]
-   },
-   {
-    "appid": 2807960,
-    "name": "Battlefield™ 6",
-    "hours": 1.1,
-    "last": 1795878341,
-    "hours2w": 1.1,
-    "ach": [
-     0,
-     53
     ]
    }
   ],
@@ -259,10 +259,10 @@
    {
     "appid": 2807960,
     "name": "Battlefield™ 6",
-    "hours": 1.1,
-    "last": 1795878341,
+    "hours": 1.6,
+    "last": 1796014015,
     "ach": [
-     0,
+     1,
      53
     ]
    },
@@ -348,15 +348,15 @@
    }
   ],
   "achievements": {
-   "unlocked": 71,
+   "unlocked": 72,
    "total": 1214,
    "perfect": 1,
    "games": 18,
    "latest": {
-    "name": "Onslaught!",
-    "game": "Marvel Rivals",
-    "appid": 2767030,
-    "time": 1795881594
+    "name": "Collector",
+    "game": "Battlefield™ 6",
+    "appid": 2807960,
+    "time": 1796012829
    }
   },
   "source": "steam-api"
