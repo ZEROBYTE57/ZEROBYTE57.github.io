@@ -1,27 +1,38 @@
 {
- "updated": "2026-11-30T06:43:39+00:00",
+ "updated": "2026-12-01T01:18:44+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 3,
+  "state": 0,
   "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 24,
-  "totalHours": 136.9,
+  "totalHours": 138.3,
   "linuxHours": 2.6,
-  "recentHours": 11.2,
+  "recentHours": 12.7,
   "recent": [
    {
     "appid": 1174180,
     "name": "Red Dead Redemption 2",
-    "hours": 8.0,
-    "last": 1795801449,
-    "hours2w": 8.0,
+    "hours": 9.2,
+    "last": 1796051193,
+    "hours2w": 9.2,
     "ach": [
      3,
      51
+    ]
+   },
+   {
+    "appid": 2767030,
+    "name": "Marvel Rivals",
+    "hours": 1.8,
+    "last": 1796024128,
+    "hours2w": 1.8,
+    "ach": [
+     1,
+     49
     ]
    },
    {
@@ -33,17 +44,6 @@
     "ach": [
      1,
      53
-    ]
-   },
-   {
-    "appid": 2767030,
-    "name": "Marvel Rivals",
-    "hours": 1.6,
-    "last": 1795882419,
-    "hours2w": 1.6,
-    "ach": [
-     1,
-     49
     ]
    }
   ],
@@ -109,6 +109,16 @@
     ]
    },
    {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 9.2,
+    "last": 1796051193,
+    "ach": [
+     3,
+     51
+    ]
+   },
+   {
     "appid": 1172470,
     "name": "Apex Legends",
     "hours": 9.0,
@@ -116,16 +126,6 @@
     "ach": [
      3,
      12
-    ]
-   },
-   {
-    "appid": 1174180,
-    "name": "Red Dead Redemption 2",
-    "hours": 8.0,
-    "last": 1795801449,
-    "ach": [
-     3,
-     51
     ]
    }
   ],
@@ -191,6 +191,16 @@
     ]
    },
    {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 9.2,
+    "last": 1796051193,
+    "ach": [
+     3,
+     51
+    ]
+   },
+   {
     "appid": 1172470,
     "name": "Apex Legends",
     "hours": 9.0,
@@ -198,16 +208,6 @@
     "ach": [
      3,
      12
-    ]
-   },
-   {
-    "appid": 1174180,
-    "name": "Red Dead Redemption 2",
-    "hours": 8.0,
-    "last": 1795801449,
-    "ach": [
-     3,
-     51
     ]
    },
    {
@@ -249,8 +249,8 @@
    {
     "appid": 2767030,
     "name": "Marvel Rivals",
-    "hours": 1.6,
-    "last": 1795882419,
+    "hours": 1.8,
+    "last": 1796024128,
     "ach": [
      1,
      49
