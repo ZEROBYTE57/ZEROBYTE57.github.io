@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:18:44+00:00",
+ "updated": "2026-12-02T01:28:37+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -9,9 +9,9 @@
   "level": 10,
   "since": 2021,
   "gameCount": 24,
-  "totalHours": 138.3,
+  "totalHours": 138.6,
   "linuxHours": 2.6,
-  "recentHours": 12.7,
+  "recentHours": 13.0,
   "recent": [
    {
     "appid": 1174180,
@@ -25,6 +25,17 @@
     ]
    },
    {
+    "appid": 2807960,
+    "name": "Battlefield™ 6",
+    "hours": 2.0,
+    "last": 1796101975,
+    "hours2w": 2.0,
+    "ach": [
+     1,
+     53
+    ]
+   },
+   {
     "appid": 2767030,
     "name": "Marvel Rivals",
     "hours": 1.8,
@@ -33,17 +44,6 @@
     "ach": [
      1,
      49
-    ]
-   },
-   {
-    "appid": 2807960,
-    "name": "Battlefield™ 6",
-    "hours": 1.6,
-    "last": 1796014015,
-    "hours2w": 1.6,
-    "ach": [
-     1,
-     53
     ]
    }
   ],
@@ -237,6 +237,16 @@
     "last": 1782666723
    },
    {
+    "appid": 2807960,
+    "name": "Battlefield™ 6",
+    "hours": 2.0,
+    "last": 1796101975,
+    "ach": [
+     1,
+     53
+    ]
+   },
+   {
     "appid": 1938090,
     "name": "Call of Duty®",
     "hours": 1.9,
@@ -254,16 +264,6 @@
     "ach": [
      1,
      49
-    ]
-   },
-   {
-    "appid": 2807960,
-    "name": "Battlefield™ 6",
-    "hours": 1.6,
-    "last": 1796014015,
-    "ach": [
-     1,
-     53
     ]
    },
    {
