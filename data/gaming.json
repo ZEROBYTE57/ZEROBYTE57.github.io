@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-05T06:29:11+00:00",
+ "updated": "2026-12-05T19:58:27+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199191324058/",
-  "state": 1,
-  "playing": "Apex Legends",
+  "state": 0,
+  "playing": null,
   "level": 10,
   "since": 2021,
   "gameCount": 24,
-  "totalHours": 143.6,
+  "totalHours": 147.3,
   "linuxHours": 2.6,
-  "recentHours": 18.0,
+  "recentHours": 21.7,
   "recent": [
    {
     "appid": 1174180,
@@ -22,6 +22,17 @@
     "ach": [
      3,
      51
+    ]
+   },
+   {
+    "appid": 1172470,
+    "name": "Apex Legends",
+    "hours": 14.4,
+    "last": 1796471164,
+    "hours2w": 5.3,
+    "ach": [
+     4,
+     12
     ]
    },
    {
@@ -45,17 +56,6 @@
      1,
      49
     ]
-   },
-   {
-    "appid": 1172470,
-    "name": "Apex Legends",
-    "hours": 10.6,
-    "last": 1796451066,
-    "hours2w": 1.6,
-    "ach": [
-     3,
-     12
-    ]
    }
   ],
   "top": [
@@ -67,6 +67,16 @@
     "ach": [
      4,
      57
+    ]
+   },
+   {
+    "appid": 1172470,
+    "name": "Apex Legends",
+    "hours": 14.4,
+    "last": 1796471164,
+    "ach": [
+     4,
+     12
     ]
    },
    {
@@ -127,16 +137,6 @@
     "ach": [
      8,
      79
-    ]
-   },
-   {
-    "appid": 1172470,
-    "name": "Apex Legends",
-    "hours": 10.6,
-    "last": 1796451066,
-    "ach": [
-     3,
-     12
     ]
    }
   ],
@@ -152,6 +152,16 @@
     ]
    },
    {
+    "appid": 1172470,
+    "name": "Apex Legends",
+    "hours": 14.4,
+    "last": 1796471164,
+    "ach": [
+     4,
+     12
+    ]
+   },
+   {
     "appid": 578080,
     "name": "PUBG: BATTLEGROUNDS",
     "hours": 13.5,
@@ -209,16 +219,6 @@
     "ach": [
      8,
      79
-    ]
-   },
-   {
-    "appid": 1172470,
-    "name": "Apex Legends",
-    "hours": 10.6,
-    "last": 1796451066,
-    "ach": [
-     3,
-     12
     ]
    },
    {
@@ -359,15 +359,15 @@
    }
   ],
   "achievements": {
-   "unlocked": 72,
+   "unlocked": 73,
    "total": 1214,
    "perfect": 1,
    "games": 18,
    "latest": {
-    "name": "Collector",
-    "game": "Battlefield™ 6",
-    "appid": 2807960,
-    "time": 1796012829
+    "name": "Fully Kitted",
+    "game": "Apex Legends",
+    "appid": 1172470,
+    "time": 1796454830
    }
   },
   "source": "steam-api"
