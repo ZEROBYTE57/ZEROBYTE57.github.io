@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:15:28+00:00",
+ "updated": "2026-12-06T19:57:53+00:00",
  "profiles": {
   "github": "ZEROBYTE57",
   "leetcode": "VOIDSORROW",
@@ -17,7 +17,7 @@
   ]
  },
  "github": {
-  "repos": 5,
+  "repos": 8,
   "followers": 13,
   "stars": 0,
   "contributions": 120,
@@ -1485,6 +1485,13 @@
   ],
   "recent": [
    {
+    "name": "GNN-in-Medical-Imaging",
+    "url": "https://github.com/ZEROBYTE57/GNN-in-Medical-Imaging",
+    "language": "Python",
+    "description": "For all the research and experiments conducted during the dissertation phase.",
+    "pushed": "2026-12-06T15:36:28Z"
+   },
+   {
     "name": "LLM-Classfication-Finetuning",
     "url": "https://github.com/ZEROBYTE57/LLM-Classfication-Finetuning",
     "language": "Jupyter Notebook",
@@ -1497,13 +1504,6 @@
     "language": "Python",
     "description": "Research project on CBIS-DDSM data and trained with a MVDCNN model with SMOTE augmentation technique to deal with missing data",
     "pushed": "2026-10-28T17:30:15Z"
-   },
-   {
-    "name": "intelunnati_INTEL-Trio",
-    "url": "https://github.com/ZEROBYTE57/intelunnati_INTEL-Trio",
-    "language": "Jupyter Notebook",
-    "description": "Deep learning based Road object detection model built on YOLOv3 and Darknet-53 Neural Network Architecture along with torch.",
-    "pushed": "2026-10-09T19:17:50Z"
    }
   ]
  },
@@ -1515,7 +1515,7 @@
   "totalEasy": 979,
   "totalMedium": 2160,
   "totalHard": 998,
-  "ranking": 3641509
+  "ranking": 3642892
  },
  "gfg": {
   "solved": 26,
