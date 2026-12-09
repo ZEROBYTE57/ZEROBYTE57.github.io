@@ -23,9 +23,6 @@ npm-debug.log*
 *.swo
 *~
 
-# Claude Code local settings
-.claude/
-
 # Operating system files
 .DS_Store
 Thumbs.db
