@@ -26,9 +26,9 @@
    ]
   ],
   "stack": [
-   "PyTorch Geometric",
-   "Captum",
+   "PyTorch",
    "scikit-learn",
+   "NumPy",
    "pytest",
    "ComBat"
   ],
