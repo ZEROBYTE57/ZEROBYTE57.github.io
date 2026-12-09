@@ -58,11 +58,11 @@
     <div class="cs-grid">
       <a class="tile cs-card" href="cxb.html">
         <div class="p-top"><span class="tag">M.Tech Dissertation · 2026</span><span class="badge wip">In progress</span></div>
-        <h2>Connectome Explanation Benchmark (CXB)</h2>
-        <p class="cs-tagline">Do brain-network explanations find the disease or the scanner?</p>
-        <p>A benchmark that plants a known connectivity effect into real ABIDE I fMRI connectomes (848 subjects, 19 hospitals), so model explanations can be scored against an exact ground truth.</p>
-        <div class="cs-mini"><span><b>848</b> subjects from ABIDE I</span><span><b>19</b> hospitals (scanner sites)</span></div>
-        <ul class="chips"><li>PyTorch Geometric</li><li>Captum</li><li>nilearn</li><li>scikit-learn</li></ul>
+        <h2>CXB: Explainable GNN Benchmark under Shortcut Learning</h2>
+        <p class="cs-tagline">Do graph neural network explanations find the true signal or a spurious shortcut?</p>
+        <p>A ground-truth benchmark for explainable AI: a known signal is injected into 848 real-world graphs (116 nodes each) from 19 data sources, so feature-attribution methods can be scored against the exact answer.</p>
+        <div class="cs-mini"><span><b>848</b> real-world graphs (116 nodes each)</span><span><b>19</b> data sources (domains)</span></div>
+        <ul class="chips"><li>PyTorch Geometric</li><li>Captum</li><li>scikit-learn</li><li>pytest</li></ul>
         <span class="cs-cta">Read the case study <b aria-hidden="true">→</b></span>
       </a>
       <a class="tile cs-card" href="llm-preference.html">
@@ -76,11 +76,11 @@
       </a>
       <a class="tile cs-card" href="smote-mvdcnn.html">
         <div class="p-top"><span class="tag">M.Tech Thesis · 2025</span><span class="badge done">Completed</span></div>
-        <h2>SMOTE-Enhanced Multi-View Deep CNN for Mammogram Classification</h2>
-        <p class="cs-tagline">Completing missing mammogram views to train a four-view CNN.</p>
-        <p>A 2.24M-parameter multi-view (CC and MLO) CNN for benign and malignant classification on CBIS-DDSM (1,566 patients), with stratified patient-level 70/15/15 splits.</p>
-        <div class="cs-mini"><span><b>93.24%</b> AUC on the test set</span><span><b>92.86%</b> recall (sensitivity)</span></div>
-        <ul class="chips"><li>PyTorch</li><li>Albumentations</li><li>CLAHE</li><li>SMOTE</li></ul>
+        <h2>Multi-View CNN with SMOTE-Based Missing-View Synthesis</h2>
+        <p class="cs-tagline">Synthesizing missing views to train a four-branch CNN on incomplete, imbalanced data.</p>
+        <p>A 2.24M-parameter four-branch CNN with late feature fusion for binary image classification on a public imaging benchmark (CBIS-DDSM, 1,566 cases), with stratified group-level 70/15/15 splits.</p>
+        <div class="cs-mini"><span><b>93.24%</b> ROC-AUC on the test set</span><span><b>92.86%</b> recall</span></div>
+        <ul class="chips"><li>PyTorch</li><li>Albumentations</li><li>OpenCV</li><li>SMOTE</li></ul>
         <span class="cs-cta">Read the case study <b aria-hidden="true">→</b></span>
       </a>
       <a class="tile cs-card" href="yolov3.html">

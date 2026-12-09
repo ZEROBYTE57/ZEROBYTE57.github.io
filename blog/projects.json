@@ -1,17 +1,17 @@
 [
   {
     "id": "cxb",
-    "title": "Connectome Explanation Benchmark (CXB)",
-    "summary": "M.Tech dissertation: scoring GNN explanations on ABIDE I connectomes against an exact ground truth.",
+    "title": "CXB: Explainable GNN Benchmark under Shortcut Learning",
+    "summary": "M.Tech dissertation: a ground-truth benchmark that scores GNN explanations under shortcut learning and domain shift.",
     "url": "https://github.com/ZEROBYTE57/GNN-in-Medical-Imaging/tree/main/CXB",
-    "topics": ["machine-learning", "gnn", "explainable-ai", "medical-imaging", "pytorch"]
+    "topics": ["machine-learning", "gnn", "explainable-ai", "domain-shift", "pytorch"]
   },
   {
     "id": "smote-mvdcnn",
-    "title": "SMOTE-Enhanced Multi-View CNN",
-    "summary": "M.Tech thesis: multi-view mammogram classification on CBIS-DDSM with SMOTE view completion.",
+    "title": "Multi-View CNN with SMOTE-Based Missing-View Synthesis",
+    "summary": "M.Tech thesis: multi-view image classification with SMOTE-based synthesis of missing views and class balancing.",
     "url": "https://github.com/ZEROBYTE57/SMOTE-MVDCNN",
-    "topics": ["machine-learning", "computer-vision", "medical-imaging", "pytorch", "imbalanced-data"]
+    "topics": ["machine-learning", "computer-vision", "multi-view-learning", "pytorch", "imbalanced-data"]
   },
   {
     "id": "llm-preference",

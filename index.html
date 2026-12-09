@@ -198,8 +198,8 @@
             <p>
               I am completing an <strong>M.Tech in Computer Science and Engineering (AI and ML)</strong>
               at Amrita Vishwa Vidyapeetham and will graduate in December 2026. My dissertation builds a
-              benchmark to test whether explanations from graph neural networks point to real disease
-              signals or to scanner artefacts.
+              benchmark that tests whether graph neural network explanations capture the true signal or a
+              spurious shortcut under domain shift.
             </p>
             <p>
               I enjoy problems that need both <strong>first-principles thinking</strong> and
@@ -258,18 +258,18 @@
             </div>
             <div class="p-body">
               <div>
-                <h3>Connectome Explanation Benchmark (CXB)</h3>
+                <h3>CXB: Explainable GNN Benchmark under Shortcut Learning</h3>
                 <p>
-                  A benchmark that plants a known connectivity effect into real ABIDE I fMRI connectomes
-                  (848 subjects, 19 hospitals), so model explanations can be scored against an exact ground truth.
+                  A ground-truth benchmark for explainable AI: a known signal is injected into 848 real-world graphs
+                  (116 nodes each) from 19 data sources, so feature-attribution methods can be scored against the exact answer.
                 </p>
               </div>
               <ul class="points">
-                <li>Showed that a train-only scanner shortcut raises the scanner share of the top explanation edges by up to 0.43, while test accuracy falls by only 0.03 to 0.07.</li>
-                <li>Proposed counterfactual site training (CF-Site): +0.15 AUPRC in disease recovery over plain training, matching the best ComBat variant without harmonizing new-site data.</li>
+                <li>Showed that accuracy hides shortcut learning: with a spurious source-specific signal in training, its share of the top-attributed edges rose by up to 0.43 while out-of-distribution accuracy fell only 0.03 to 0.07.</li>
+                <li>Proposed counterfactual data augmentation (CF-Site) for domain invariance: +0.15 AUPRC in recovering the true signal over standard training, matching the best of four batch-effect correction baselines without adjusting unseen-domain data.</li>
               </ul>
             </div>
-            <ul class="chips"><li>PyTorch Geometric</li><li>Captum</li><li>nilearn</li><li>scikit-learn</li></ul>
+            <ul class="chips"><li>Graph neural networks</li><li>Explainable AI</li><li>PyTorch Geometric</li><li>Captum</li></ul>
             <a class="cs-link" href="work/cxb.html">Read the case study <span aria-hidden="true">→</span></a>
           </article>
 
@@ -305,20 +305,20 @@
             </div>
             <div class="p-body">
               <div>
-                <h3>SMOTE-Enhanced Multi-View Deep CNN for Mammogram Classification</h3>
+                <h3>Multi-View CNN with SMOTE-Based Missing-View Synthesis</h3>
                 <p>
-                  A 2.24M-parameter multi-view (CC and MLO) CNN for benign and malignant classification on
-                  CBIS-DDSM (1,566 patients), with stratified patient-level 70/15/15 splits.
+                  A 2.24M-parameter four-branch CNN with late feature fusion for binary image classification on a
+                  public imaging benchmark (CBIS-DDSM, 1,566 cases), with stratified group-level 70/15/15 splits.
                   <a class="inline-link" href="https://github.com/ZEROBYTE57/SMOTE-MVDCNN/blob/main/SMOTE_Enhanced_Multi_View_Deep_Convolutional_Neural_Network_for_Mammogram_Classification_Done.pdf" target="_blank" rel="noopener">Read the thesis</a>.
                 </p>
               </div>
               <ul class="points">
-                <li>Engineered a SMOTE-based view-completion method that synthesizes missing views by donor-based convex interpolation, growing complete four-view cases from 105 to 1,223.</li>
-                <li>Ran a three-tier experiment (baseline, view completion, hybrid class balancing). The final tier reached 84.02% accuracy, 92.86% recall, 85.25% F1 and 93.24% AUC.</li>
-                <li>Built the full pipeline: CLAHE enhancement, class-imbalance handling, BCE-with-logits training, learning-rate scheduling and early stopping.</li>
+                <li>Engineered a SMOTE-based missing-data method that synthesizes absent views by convex interpolation between same-class donors, growing complete four-view samples from 105 to 1,223.</li>
+                <li>Ran a three-stage ablation (baseline, view synthesis, hybrid class balancing). The final model reached 84.02% accuracy, 92.86% recall, 85.25% F1 and 93.24% ROC-AUC.</li>
+                <li>Built the end-to-end training pipeline: contrast enhancement (CLAHE), data augmentation, class-imbalance handling, BCE-with-logits loss, learning-rate scheduling and early stopping.</li>
               </ul>
             </div>
-            <ul class="chips"><li>PyTorch</li><li>CLAHE</li><li>SMOTE</li><li>scikit-learn</li></ul>
+            <ul class="chips"><li>PyTorch</li><li>Multi-view CNN</li><li>SMOTE</li><li>Class imbalance</li></ul>
             <a class="cs-link" href="work/smote-mvdcnn.html">Read the case study <span aria-hidden="true">→</span></a>
           </article>
 
