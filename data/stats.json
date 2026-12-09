@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:22:10+00:00",
+ "updated": "2026-12-09T20:07:15+00:00",
  "profiles": {
   "github": "ZEROBYTE57",
   "leetcode": "VOIDSORROW",
@@ -20,7 +20,7 @@
   "repos": 9,
   "followers": 13,
   "stars": 0,
-  "contributions": 122,
+  "contributions": 125,
   "calendar": [
    [
     "2025-12-07",
@@ -1492,7 +1492,7 @@
    ],
    [
     "2026-12-09",
-    0
+    2
    ]
   ],
   "recent": [
@@ -1500,22 +1500,22 @@
     "name": "GNN-in-Medical-Imaging",
     "url": "https://github.com/ZEROBYTE57/GNN-in-Medical-Imaging",
     "language": "Python",
-    "description": "For all the research and experiments conducted during the dissertation phase.",
-    "pushed": "2026-12-06T15:36:28Z"
+    "description": "CXB: an explainable-AI benchmark for graph neural networks under shortcut learning and domain shift (PyTorch Geometric, Captum).",
+    "pushed": "2026-12-09T19:08:17Z"
+   },
+   {
+    "name": "SMOTE-MVDCNN",
+    "url": "https://github.com/ZEROBYTE57/SMOTE-MVDCNN",
+    "language": "Python",
+    "description": "Multi-view CNN with SMOTE-based missing-view synthesis for incomplete, class-imbalanced image data (PyTorch).",
+    "pushed": "2026-12-09T18:38:27Z"
    },
    {
     "name": "LLM-Classfication-Finetuning",
     "url": "https://github.com/ZEROBYTE57/LLM-Classfication-Finetuning",
     "language": "Jupyter Notebook",
     "description": "LLM Classification Fine-Tuning \u2014 Chatbot Arena -Kaggle (Human-Preference Prediction)",
-    "pushed": "2026-11-12T15:52:07Z"
-   },
-   {
-    "name": "SMOTE-MVDCNN",
-    "url": "https://github.com/ZEROBYTE57/SMOTE-MVDCNN",
-    "language": "Python",
-    "description": "Research project on CBIS-DDSM data and trained with a MVDCNN model with SMOTE augmentation technique to deal with missing data",
-    "pushed": "2026-10-28T17:30:15Z"
+    "pushed": "2026-12-09T18:38:17Z"
    }
   ]
  },
@@ -1527,11 +1527,11 @@
   "totalEasy": 979,
   "totalMedium": 2160,
   "totalHard": 999,
-  "ranking": 3646144
+  "ranking": 3647905
  },
  "gfg": {
-  "solved": 26,
-  "score": 45,
+  "solved": 27,
+  "score": 46,
   "longestStreak": 1,
   "institute": "Amrita V"
  },
