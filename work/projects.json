@@ -5,7 +5,7 @@
   "short": "CXB",
   "tagline": "Do graph neural network explanations find the true signal or a spurious shortcut?",
   "kind": "M.Tech Dissertation · 2026",
-  "status": "wip",
+  "status": "done",
   "summary": "A ground-truth benchmark for explainable AI: a known signal is injected into 848 real-world graphs (116 nodes each) from 19 data sources, so feature-attribution methods can be scored against the exact answer.",
   "glance": [
    [
