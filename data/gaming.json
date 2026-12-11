@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:26:04+00:00",
+ "updated": "2026-12-11T08:57:41+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -11,14 +11,14 @@
   "gameCount": 24,
   "totalHours": 147.8,
   "linuxHours": 2.6,
-  "recentHours": 15.2,
+  "recentHours": 13.2,
   "recent": [
    {
     "appid": 1174180,
     "name": "Red Dead Redemption 2",
     "hours": 13.1,
     "last": 1796574282,
-    "hours2w": 6.0,
+    "hours2w": 5.4,
     "ach": [
      3,
      51
@@ -40,7 +40,7 @@
     "name": "Battlefield™ 6",
     "hours": 2.0,
     "last": 1796101975,
-    "hours2w": 2.0,
+    "hours2w": 1.6,
     "ach": [
      1,
      53
@@ -51,7 +51,7 @@
     "name": "Marvel Rivals",
     "hours": 1.8,
     "last": 1796024128,
-    "hours2w": 1.8,
+    "hours2w": 0.9,
     "ach": [
      1,
      49
