@@ -100,17 +100,19 @@
     "classes: A, B or tie"
    ],
    [
-    "Log loss",
-    "evaluation metric"
+    "1.022",
+    "cross-validated log loss (class prior 1.097)"
    ]
   ],
   "stack": [
    "pandas",
    "NumPy",
    "scikit-learn",
+   "XGBoost (CUDA)",
+   "PyTorch",
+   "Hugging Face Transformers",
    "Matplotlib",
-   "Seaborn",
-   "Kaggle Notebooks"
+   "Seaborn"
   ],
   "links": [
    [
@@ -135,8 +137,12 @@
     "<ol><li><b>Exploratory analysis.</b> Found 64 distinct models across both sides of the 57,477 battles (no model ever plays itself), counted wins, losses and ties per model and position, and compared per-model win rates in side-by-side heatmaps.</li><li><b>Pipeline fixes.</b> Fixed a loss count computed with the win formula; found that the test set has no model columns, so per-model win rates cannot be used directly; removed an ID-to-model pairing that broke submissions on the hidden test set.</li><li><b>Validated baseline.</b> Built a submission pipeline that predicts the training class priors, with checks for column order, row count and missing values, and fixed a Kaggle \"incorrect format\" scoring error.</li></ol>"
    ],
    [
+    "Results so far",
+    "<p>Evaluated with 5-fold cross-validation, grouped by prompt so the same prompt never appears in both training and validation, and with A/B swap averaging at prediction time.</p><table><tbody><tr><th>Class prior (baseline)</th><td>1.097 log loss</td></tr><tr><th>Fine-tuned DeBERTa-v3-base (fold 0)</th><td>1.078</td></tr><tr><th>XGBoost on 69 engineered features</th><td><b>1.022</b> (fold 0: 1.018), calibration error 0.005</td></tr></tbody></table><p>The strongest signals are refusals (one answer declines and the other does not) and differences in length and structure: humans tend to prefer the answer that helps and says more. A simple, well-engineered feature model currently beats a fine-tuned transformer, which sets the bar for the fine-tuning work.</p>"
+   ],
+   [
     "Next steps",
-    "<ul><li><b>Text features:</b> TF-IDF on the prompt and both responses, plus response length and word counts.</li><li><b>Model attribution:</b> predict which model most likely wrote each response from its text, then use that model's regularised win rate.</li><li><b>Fine-tuning:</b> train a transformer on the prompt and both responses and compare it with the baselines on log loss.</li></ul>"
+    "<ul><li><b>Fine-tuning:</b> QLoRA on a small decoder LLM on one 8 GB GPU, with A/B swap augmentation, compared with the feature model on the same folds.</li><li><b>Model attribution:</b> predict which of the 64 models wrote each response from its text alone, and test whether it helps the preference model.</li><li><b>Calibration and ensembling:</b> temperature scaling and blending the feature and transformer models.</li></ul>"
    ]
   ],
   "figures": [
