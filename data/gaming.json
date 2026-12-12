@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:57:41+00:00",
+ "updated": "2026-12-12T05:19:46+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -11,19 +11,8 @@
   "gameCount": 24,
   "totalHours": 147.8,
   "linuxHours": 2.6,
-  "recentHours": 13.2,
+  "recentHours": 12.5,
   "recent": [
-   {
-    "appid": 1174180,
-    "name": "Red Dead Redemption 2",
-    "hours": 13.1,
-    "last": 1796574282,
-    "hours2w": 5.4,
-    "ach": [
-     3,
-     51
-    ]
-   },
    {
     "appid": 1172470,
     "name": "Apex Legends",
@@ -33,6 +22,17 @@
     "ach": [
      4,
      12
+    ]
+   },
+   {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "hours": 13.1,
+    "last": 1796574282,
+    "hours2w": 5.0,
+    "ach": [
+     3,
+     51
     ]
    },
    {
@@ -51,7 +51,7 @@
     "name": "Marvel Rivals",
     "hours": 1.8,
     "last": 1796024128,
-    "hours2w": 0.9,
+    "hours2w": 0.6,
     "ach": [
      1,
      49
