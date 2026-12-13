@@ -747,9 +747,24 @@ a.row:hover { padding-left: 6px; color: var(--accent-ink); }
 .spot-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .spot-foot .chips { margin: 0; }
 .spot-foot .cs-link { margin-top: 0; }
-.row-hl span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; vertical-align: .12em; background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
 @media (max-width: 900px) { .spot-body { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .spot-cases { grid-template-columns: 1fr; } .spot-score { padding: 16px; gap: 8px; }
   .race-row { grid-template-columns: 6.5em 1fr 4.4em; } }
 @media (prefers-reduced-motion: reduce) { .spot-case, .race-row .bar i { transition: none; } }
+/* ============ COMPETITIONS (hackathon spotlight + coding contest) ============ */
+.comp-grid { display: grid; gap: 16px; }
+.contest { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; }
+.rank-plate { display: grid; justify-items: center; gap: 4px; min-width: 176px; padding: 20px 24px; border-radius: 16px; text-align: center;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: radial-gradient(140px 90px at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%); }
+.rank-plate small { font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rank-plate b { font-family: var(--display); font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; letter-spacing: -.03em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.rank-plate span { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.contest-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.contest-body h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -.02em; }
+.contest-body p { color: var(--muted); max-width: 64ch; }
+.contest .chips { margin: 2px 0 0; }
+.contest .cs-link { align-self: center; margin: 0; white-space: nowrap; }
+.contest .cs-link:hover span { transform: translateY(3px); }
+@media (max-width: 760px) { .contest { grid-template-columns: 1fr; gap: 18px; } .rank-plate { justify-items: start; text-align: left; min-width: 0; }
+  .contest .cs-link { align-self: flex-start; } }
