@@ -201,7 +201,10 @@
       const list = [...(s.recent || []), ...byLast].slice(0, 4);
       $("#sRecentList").replaceChildren(...list.map((x) => {
         const c = Object.assign(el("a", "card rgame"), { href: `https://store.steampowered.com/app/${x.appid}`, target: "_blank", rel: "noopener" });
-        c.append(Object.assign(el("img"), { src: steamCDN(x.appid), alt: "", width: 460, height: 215, loading: "lazy", decoding: "async" }));
+        // Store art from gaming.json (newer games only have a grey placeholder at the old address), else the old address.
+        const img = Object.assign(el("img"), { src: (s.art && s.art[x.appid]) || steamCDN(x.appid), alt: "", width: 460, height: 215, loading: "lazy", decoding: "async" });
+        img.addEventListener("error", () => { if (img.src !== steamCDN(x.appid)) img.src = steamCDN(x.appid); }, { once: true });
+        c.append(img);
         const d = el("div"); d.append(el("b", null, x.name), el("small", null, x.hours2w != null ? `${x.hours2w} h past 2 weeks · ${fmt(x.hours)} h total` : `${fmt(x.hours)} h total`));
         if (x.ach && x.ach[1]) {
           const a = el("small", "ach", `${x.ach[0]}/${x.ach[1]} achievements`), bar = el("i"), fill = el("span");

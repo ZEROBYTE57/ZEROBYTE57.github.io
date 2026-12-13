@@ -30,6 +30,39 @@ def get(path, timeout=30, **params):
         return json.loads(r.read().decode("utf-8"))
 
 
+# ---------------- Game art for the Realm page ----------------
+# Newer games have no art at the old steam/apps/<id>/header.jpg address: Steam answers with a grey
+# placeholder there (Battlefield 6 does this). The store's own header_image URL is always right.
+STORE = "https://store.steampowered.com/api/appdetails"
+
+
+def shown_games(s, count=8):
+    """App IDs of the games the Realm page shows as cards: recently played first, then by last played.
+    The page shows four; a few extra cover changes before the next run."""
+    recent = s.get("recent") or []
+    seen = {g["appid"] for g in recent}
+    by_last = sorted((g for g in s.get("library") or s.get("top") or [] if g.get("last") and g["appid"] not in seen),
+                     key=lambda g: -g["last"])
+    return [g["appid"] for g in recent + by_last][:count]
+
+
+def steam_art(s, old_art):
+    """{appid: header image URL} from the Steam store, keeping the last known URL when a lookup fails."""
+    art = {}
+    for appid in shown_games(s):
+        key, img = str(appid), None
+        try:
+            url = f"{STORE}?{urllib.parse.urlencode({'appids': appid, 'filters': 'basic'})}"
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "portfolio-stats"}), timeout=15) as r:
+                d = json.loads(r.read().decode("utf-8")).get(key) or {}
+            img = (d.get("data") or {}).get("header_image") if d.get("success") else None
+        except Exception as err:
+            print(f"fail art {appid}: {err}")
+        if img or old_art.get(key):
+            art[key] = img or old_art[key]
+    return art
+
+
 def achievements(key, sid, games, budget=90):
     """Achievement progress for the played games that have community stats.
     Returns per-game [unlocked, total] and a summary (unlocked, total, perfect games, latest unlock)."""
@@ -243,6 +276,9 @@ def main():
         print("skip steam (set data/profiles.json -> steam to your SteamID64)")
         if "steam" in old:
             out["steam"] = old["steam"]
+    if "steam" in out:
+        out["steam"]["art"] = steam_art(out["steam"], (old.get("steam") or {}).get("art") or {})
+        print(f"ok   steam art for {len(out['steam']['art'])} games")
     out["tracker"] = tracker(old)
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 

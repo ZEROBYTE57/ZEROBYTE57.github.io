@@ -4,6 +4,7 @@
     "title": "CXB: Explainable GNN Benchmark under Shortcut Learning",
     "summary": "M.Tech dissertation: a ground-truth benchmark that scores GNN explanations under shortcut learning and domain shift.",
     "url": "https://github.com/ZEROBYTE57/GNN-in-Medical-Imaging/tree/main/CXB",
+    "page": "../work/cxb.html",
     "topics": ["machine-learning", "gnn", "explainable-ai", "domain-shift", "pytorch"]
   },
   {
@@ -11,6 +12,7 @@
     "title": "Multi-View CNN with SMOTE-Based Missing-View Synthesis",
     "summary": "M.Tech thesis: multi-view image classification with SMOTE-based synthesis of missing views and class balancing.",
     "url": "https://github.com/ZEROBYTE57/SMOTE-MVDCNN",
+    "page": "../work/smote-mvdcnn.html",
     "topics": ["machine-learning", "computer-vision", "multi-view-learning", "pytorch", "imbalanced-data"]
   },
   {
@@ -18,6 +20,7 @@
     "title": "LLM Response Preference Prediction",
     "summary": "Kaggle Chatbot Arena: predicting which of two LLM answers a human preferred.",
     "url": "https://github.com/ZEROBYTE57/LLM-Classfication-Finetuning",
+    "page": "../work/llm-preference.html",
     "topics": ["machine-learning", "nlp", "llms", "kaggle"]
   },
   {
@@ -25,6 +28,7 @@
     "title": "Road Object Detection (YOLOv3)",
     "summary": "Intel Unnati: YOLOv3 / Darknet-53 implemented in PyTorch for Indian road scenes.",
     "url": "https://github.com/ZEROBYTE57/intelunnati_INTEL-Trio",
+    "page": "../work/yolov3.html",
     "topics": ["machine-learning", "computer-vision", "object-detection", "pytorch"]
   },
   {
@@ -32,6 +36,7 @@
     "title": "Evidence-Grounded Decision-Support Assistants",
     "summary": "WorkElate hireathon: two deadline questions answered only from the records that prove them, in plain Python.",
     "url": "https://github.com/ZEROBYTE57/workelate-renewal",
+    "page": "../work/workelate.html",
     "topics": ["hackathon", "python", "software-engineering", "testing"]
   }
 ]

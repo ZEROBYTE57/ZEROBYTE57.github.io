@@ -121,10 +121,15 @@ def project_page(i, p):
         figs = '<section class="cs-sec" id="figures"><h2>Figures</h2>' + "".join(
             f'<figure class="tile cs-fig"><a href="../assets/img/work/{f}" target="_blank" rel="noopener"><img src="../assets/img/work/{f}" alt="{escape(c)}" loading="lazy" decoding="async" /></a><figcaption>{escape(c)}</figcaption></figure>'
             for f, c in p["figures"]) + "</section>"
-    rel = [posts[s] for s in p.get("related_posts", []) if s in posts]
+    # Posts listed in related_posts, plus every post that names this project (front-matter
+    # `related` or a [[wikilink]]), so the blog and the case study always link both ways.
+    named = [s for s, x in posts.items() if p["slug"] in x.get("related", []) + x.get("links", [])]
+    slugs = list(dict.fromkeys(p.get("related_posts", []) + named))
+    rel = sorted((posts[s] for s in slugs if s in posts), key=lambda x: x["date"], reverse=True)
     related = ""
     if rel:
-        related = '<section class="cs-sec"><h2>On the blog</h2><div class="cs-rel">' + "".join(
+        toc += '<li><a href="#blog">On the blog</a></li>'
+        related = '<section class="cs-sec" id="blog"><h2>On the blog</h2><div class="cs-rel">' + "".join(
             f'<a class="tile cs-post" href="../blog/post.html?p={escape(x["slug"])}"><small>{escape(x["date"])} · {x["minutes"]} min read</small><b>{escape(x["title"])}</b><span>{escape(x.get("summary", ""))}</span></a>'
             for x in rel) + "</div></section>"
     nav = '<nav class="cs-nav" aria-label="More projects">'

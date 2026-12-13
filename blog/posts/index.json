@@ -16,7 +16,9 @@
   "series": "",
   "part": 0,
   "minutes": 15,
-  "links": []
+  "links": [
+   "workelate"
+  ]
  },
  {
   "slug": "evaluation-metrics-guide",

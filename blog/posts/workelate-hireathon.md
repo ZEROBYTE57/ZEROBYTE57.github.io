@@ -10,7 +10,7 @@ summary: What WorkElate's hireathon in Bengaluru asked for, how it was scored, w
 
 Today I took part in WorkElate's hireathon in Bengaluru, a hackathon run as part of hiring. Instead of puzzles, it handed out two realistic business problems with messy company data and an official checker. My entry answered every graded question correctly at both company sizes, and its largest run was about 390 times faster than a straightforward version.
 
-This post covers the event, both problems and their questions, how the scoring was weighted, what the problems really demanded technically, and what I built.
+This post covers the event, both problems and their questions, how the scoring was weighted, what the problems really demanded technically, and what I built. The short version is the [[workelate|case study on my portfolio]].
 
 ## At a glance
 
@@ -329,6 +329,6 @@ PASS
 - [Code for both problems on GitHub](https://github.com/ZEROBYTE57/workelate-renewal)
 - [Demo: are the 12 buses booked?](https://zerobyte57.github.io/workelate-renewal/)
 - [Demo: will Mira catch her bus?](https://zerobyte57.github.io/workelate-renewal/mira.html)
-- [Case study on my portfolio](https://zerobyte57.github.io/work/workelate.html)
+- [[workelate|Case study on my portfolio]]
 
 All people, companies and records in the problems are fictional, from WorkElate's participant kit.

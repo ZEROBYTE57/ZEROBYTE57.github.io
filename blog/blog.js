@@ -7,6 +7,8 @@
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const page = document.body.dataset.page;
   const PORTFOLIO_PROJECTS = "../#projects";
+  // A project opens its case-study page ("page" in projects.json); without one, the portfolio's projects section.
+  const projUrl = (p) => (p && p.page) || PORTFOLIO_PROJECTS;
   const shortTitle = (t) => t.replace(/\s*\(.*\)$/, "");
 
   // ---------- shared: theme toggle (same preference as the portfolio), year, tile glow ----------
@@ -46,7 +48,7 @@
     return { nodes, links };
   }
   const nodeUrl = (n) => n.type === "post" ? `post.html?p=${encodeURIComponent(n.ref.slug)}`
-    : n.type === "project" ? PORTFOLIO_PROJECTS : n.type === "note" ? n.ref.url : `./?tag=${encodeURIComponent(n.label)}`;
+    : n.type === "project" ? projUrl(n.ref) : n.type === "note" ? n.ref.url : `./?tag=${encodeURIComponent(n.label)}`;
   const openNode = (n) => { const u = nodeUrl(n); if (n.type === "note") window.open(u, "_blank", "noopener"); else location.href = u; };
   // Pages the reader has opened, shown in a different shade in the graphs (like Quartz).
   const VISITED_KEY = "blog-visited";
@@ -95,7 +97,7 @@
         ? "Tap the graph to interact · tap a node to open it"
         : "Click the graph to interact · then scroll to zoom, drag to pan · Esc to release";
       const KIND = { post: "Article", project: "Portfolio project", note: "GitHub note", tag: "Topic" };
-      const ACTION = { post: "Click to read", project: "Click to view in portfolio", note: "Click to open on GitHub", tag: "Click to filter articles" };
+      const ACTION = { post: "Click to read", project: "Click to open the case study", note: "Click to open on GitHub", tag: "Click to filter articles" };
       const g = window.KnowledgeGraph($("#graphCanvas"), {
         nodes, links, mode: "global", visited: getVisited(),
         onOpen: (n) => {
@@ -274,7 +276,7 @@
         body = body.replace(/\[\[([a-z0-9][a-z0-9-]*)(?:\|([^\]]+))?\]\]/gi, (m, id, text) => {
           id = id.toLowerCase();
           if (postBy[id]) return `<a class="wikilink" href="post.html?p=${id}">${esc(text || postBy[id].title)}</a>`;
-          if (projBy[id]) return `<a class="wikilink proj" href="${PORTFOLIO_PROJECTS}">${esc(text || projBy[id].title)}</a>`;
+          if (projBy[id]) return `<a class="wikilink proj" href="${esc(projUrl(projBy[id]))}">${esc(text || projBy[id].title)}</a>`;
           if (noteBy[id]) return `<a class="wikilink note" href="${noteBy[id].url}">${esc(text || noteBy[id].title)}</a>`;
           return esc(text || id);
         });
@@ -421,7 +423,7 @@
         const rel = refs.filter((x) => projBy[x]);
         if (rel.length) {
           $("#relatedTile").hidden = false;
-          rel.forEach((x) => { const li = el("li"), a = Object.assign(el("a", null, projBy[x].title), { href: PORTFOLIO_PROJECTS }); a.append(el("small", null, projBy[x].summary)); li.append(a); $("#related").append(li); });
+          rel.forEach((x) => { const li = el("li"), a = Object.assign(el("a", null, projBy[x].title), { href: projUrl(projBy[x]) }); a.append(el("small", null, projBy[x].summary)); li.append(a); $("#related").append(li); });
         }
         const linkedNotes = refs.filter((x) => noteBy[x]);
         if (linkedNotes.length) {
