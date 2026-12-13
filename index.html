@@ -298,30 +298,50 @@
             <a class="cs-link" href="work/llm-preference.html">Read the case study <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="tile project wide">
+          <article class="tile project wide spotlight" aria-labelledby="spotTitle">
+            <div class="spot-grid" aria-hidden="true"></div>
             <div class="p-top">
-              <span class="tag">WorkElate Hireathon · Bengaluru · 2026</span>
-              <span class="badge done">Completed</span>
+              <span class="spot-flag"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hireathon</span>
+              <span class="tag">WorkElate · Bengaluru · 2026</span>
+              <span class="badge done">Solo entry</span>
               <a class="arrow" href="https://github.com/ZEROBYTE57/workelate-renewal" target="_blank" rel="noopener" aria-label="View the WorkElate hireathon code on GitHub">↗</a>
             </div>
-            <div class="p-body">
-              <div>
-                <h3>Evidence-Grounded Decision-Support Assistants</h3>
-                <p>
-                  Two problems from WorkElate's hireathon, solved solo in plain Python: are the 12 buses booked before
-                  the supplier releases them at 5 pm, and which gate should Mira walk to before her 9:10 shuttle? Each
-                  answer names the next step and cites the record that proves it.
-                  <a class="inline-link" href="https://zerobyte57.github.io/workelate-renewal/" target="_blank" rel="noopener">Try the demos</a>.
-                </p>
-              </div>
-              <ul class="points">
-                <li>Scored 20/20 on the official checker for both problems, at 1,000 and 10,000 employees, with every graded group correct.</li>
-                <li>Indexed records by owner and trip: a full 10,000-employee run takes 0.54&nbsp;s, against 211.65&nbsp;s for a baseline that rescans every table.</li>
-                <li>Checks who is asking before reading anything, hides later, deleted and other-company records, ignores duplicate events, and backs the rules with 39 unit tests.</li>
-              </ul>
+            <div class="spot-head">
+              <h3 id="spotTitle">Evidence-Grounded Decision-Support Assistants</h3>
+              <p>Two time-critical questions, answered only from the records that prove them. Plain Python, standard library only, with a cited source record for every claim.</p>
             </div>
-            <ul class="chips"><li>Python</li><li>Indexing</li><li>Access control</li><li>Unit testing</li></ul>
-            <a class="cs-link" href="work/workelate.html">Read the case study <span aria-hidden="true">→</span></a>
+            <div class="spot-body">
+              <div class="spot-cases">
+                <a class="spot-case" href="https://zerobyte57.github.io/workelate-renewal/" target="_blank" rel="noopener">
+                  <span class="case-top"><span class="case-no">Case 01</span><span class="case-clock">4:12 pm · deadline 5:00</span></span>
+                  <b>Are the 12 buses booked?</b>
+                  <span class="case-trap">Six messages look like a booking. None of them is valid.</span>
+                  <span class="verdict">No at 4:12 → yes at 4:48</span>
+                  <span class="case-cta">Open the demo <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="spot-case" href="https://zerobyte57.github.io/workelate-renewal/mira.html" target="_blank" rel="noopener">
+                  <span class="case-top"><span class="case-no">Case 02</span><span class="case-clock">9:00 am · bus at 9:10</span></span>
+                  <b>Will Mira catch her bus?</b>
+                  <span class="case-trap">29 people share her name, and her email still shows the old gate.</span>
+                  <span class="verdict">Walk to Gate 7</span>
+                  <span class="case-cta">Open the demo <span aria-hidden="true">↗</span></span>
+                </a>
+              </div>
+              <div class="spot-score">
+                <div class="score"><b>20/20</b><span>official checker, both problems</span></div>
+                <div class="score"><b>55,562</b><span>of 55,562 graded results correct</span></div>
+                <div class="score"><b>39</b><span>unit tests</span></div>
+                <div class="spot-race" role="img" aria-label="Full 10,000-employee run: 0.54 seconds for this entry against 211.65 seconds for a table-scan baseline, about 390 times faster.">
+                  <p class="race-label">10,000-employee run <em>~390× faster</em></p>
+                  <div class="race-row"><span>Indexed</span><div class="bar"><i style="--w: .26%"></i></div><b>0.54&nbsp;s</b></div>
+                  <div class="race-row base"><span>Table scan</span><div class="bar"><i style="--w: 100%"></i></div><b>211.65&nbsp;s</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="spot-foot">
+              <ul class="chips"><li>Python</li><li>Hash-map indexing</li><li>Access control</li><li>Point-in-time queries</li><li>Unit testing</li></ul>
+              <a class="cs-link" href="work/workelate.html">Read the case study <span aria-hidden="true">→</span></a>
+            </div>
           </article>
 
           <article class="tile project wide">
@@ -404,7 +424,7 @@
         <div class="ach-grid">
           <div class="tile">
             <p class="tile-label">Recognition</p>
-            <ul class="list"><li><a class="row" href="work/workelate.html"><span>WorkElate Hireathon, Bengaluru: solved both problems, 20/20 on each</span><em>Hireathon, 2026</em></a></li><li><div class="row"><span>TCS CodeVita Season 11, global rank 4,774</span><em>Competitive programming</em></div></li></ul>
+            <ul class="list"><li><a class="row row-hl" href="work/workelate.html"><span>WorkElate Hireathon, Bengaluru: solved both problems solo, 20/20 on each</span><em>Hireathon · 2026</em></a></li><li><div class="row"><span>TCS CodeVita Season 11, global rank 4,774</span><em>Competitive programming</em></div></li></ul>
             <p class="tile-label spaced">Certifications</p>
             <ul class="list">
               <li><div class="row"><span>Intermediate Deep Learning with PyTorch</span><em>DataCamp</em></div></li>
