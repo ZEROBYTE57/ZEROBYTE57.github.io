@@ -157,7 +157,7 @@
   "title": "Evidence-Grounded Decision-Support Assistants",
   "short": "WorkElate hireathon",
   "tagline": "Two urgent questions, answered only from the records that prove them.",
-  "kind": "WorkElate Hireathon · Paytm, Bengaluru · 2026",
+  "kind": "WorkElate Hireathon · Bengaluru · 2026",
   "status": "done",
   "summary": "Two problems from WorkElate's hireathon, solved solo in plain Python: are the 12 buses booked before the supplier releases them at 5 pm, and which gate should Mira walk to before her 9:10 shuttle? Each answer names the next step and cites the record that proves it.",
   "glance": [
@@ -202,7 +202,7 @@
   "sections": [
    [
     "The problem",
-    "<p>At WorkElate's hireathon, held at the Paytm office in Bengaluru, each problem put one person under a deadline with company records that disagree. A wrong answer has a real cost, so the assistant has to say what the records prove, not what they seem to say.</p><ul><li><strong>Are the 12 buses booked?</strong> At 4:12 pm Leena has 48 minutes before the supplier releases the buses for the Pune night shift. Six messages look like a booking, and none of them is valid.</li><li><strong>Will Mira catch her bus?</strong> At 9:00 am Mira is at Gate 4 and her shuttle leaves at 9:10. In the larger company 29 active people share her name, and her email still shows the old gate.</li></ul>"
+    "<p>At the hireathon WorkElate ran in Bengaluru, each problem put one person under a deadline with company records that disagree. A wrong answer has a real cost, so the assistant has to say what the records prove, not what they seem to say.</p><ul><li><strong>Are the 12 buses booked?</strong> At 4:12 pm Leena has 48 minutes before the supplier releases the buses for the Pune night shift. Six messages look like a booking, and none of them is valid.</li><li><strong>Will Mira catch her bus?</strong> At 9:00 am Mira is at Gate 4 and her shuttle leaves at 9:10. In the larger company 29 active people share her name, and her email still shows the old gate.</li></ul>"
    ],
    [
     "What I built",
