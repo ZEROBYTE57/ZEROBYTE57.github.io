@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:43:07+00:00",
+ "updated": "2026-12-13T12:02:14+00:00",
  "profiles": {
   "github": "ZEROBYTE57",
   "leetcode": "VOIDSORROW",
@@ -17,39 +17,11 @@
   ]
  },
  "github": {
-  "repos": 9,
+  "repos": 10,
   "followers": 14,
   "stars": 0,
-  "contributions": 185,
+  "contributions": 187,
   "calendar": [
-   [
-    "2025-12-07",
-    0
-   ],
-   [
-    "2025-12-08",
-    0
-   ],
-   [
-    "2025-12-09",
-    0
-   ],
-   [
-    "2025-12-10",
-    0
-   ],
-   [
-    "2025-12-11",
-    0
-   ],
-   [
-    "2025-12-12",
-    0
-   ],
-   [
-    "2025-12-13",
-    0
-   ],
    [
     "2025-12-14",
     0
@@ -1505,9 +1477,20 @@
    [
     "2026-12-12",
     0
+   ],
+   [
+    "2026-12-13",
+    1
    ]
   ],
   "recent": [
+   {
+    "name": "workelate-renewal",
+    "url": "https://github.com/ZEROBYTE57/workelate-renewal",
+    "language": "Python",
+    "description": "Reads emails, agreements and approvals to tell a buyer whether 12 buses are really booked, what the price rise really is, and what to do next.",
+    "pushed": "2026-12-13T11:13:41Z"
+   },
    {
     "name": "SMOTE-MVDCNN",
     "url": "https://github.com/ZEROBYTE57/SMOTE-MVDCNN",
@@ -1521,13 +1504,6 @@
     "language": "Python",
     "description": "CXB: an explainable-AI benchmark for graph neural networks under shortcut learning and domain shift (PyTorch Geometric, Captum).",
     "pushed": "2026-12-11T06:42:54Z"
-   },
-   {
-    "name": "LLM-Classfication-Finetuning",
-    "url": "https://github.com/ZEROBYTE57/LLM-Classfication-Finetuning",
-    "language": "Jupyter Notebook",
-    "description": "LLM Classification Fine-Tuning \u2014 Chatbot Arena -Kaggle (Human-Preference Prediction)",
-    "pushed": "2026-12-09T18:38:17Z"
    }
   ]
  },
@@ -1536,10 +1512,10 @@
   "easy": 27,
   "medium": 4,
   "hard": 1,
-  "totalEasy": 979,
-  "totalMedium": 2160,
-  "totalHard": 999,
-  "ranking": 3653184
+  "totalEasy": 980,
+  "totalMedium": 2162,
+  "totalHard": 1000,
+  "ranking": 3654666
  },
  "gfg": {
   "solved": 29,
