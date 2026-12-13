@@ -1,5 +1,24 @@
 [
  {
+  "slug": "workelate-hireathon",
+  "title": "WorkElate hireathon: two deadline problems, solved from the records",
+  "date": "2026-12-13",
+  "tags": [
+   "hackathon",
+   "python",
+   "software-engineering",
+   "testing"
+  ],
+  "related": [
+   "workelate"
+  ],
+  "summary": "What WorkElate's hireathon in Bengaluru asked for, how it was scored, what each problem demanded technically, how hard it really was, and what I built and learned.",
+  "series": "",
+  "part": 0,
+  "minutes": 15,
+  "links": []
+ },
+ {
   "slug": "evaluation-metrics-guide",
   "title": "Evaluation metrics in ML, deep learning, LLMs and agents",
   "date": "2026-11-20",
