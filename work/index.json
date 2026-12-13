@@ -10,6 +10,11 @@
   "tagline": "Predicting which of two chatbot answers a human preferred."
  },
  {
+  "slug": "workelate",
+  "title": "Record-Grounded Decision Assistants",
+  "tagline": "Two urgent questions, answered only from the records that prove them."
+ },
+ {
   "slug": "smote-mvdcnn",
   "title": "Multi-View CNN with SMOTE-Based Missing-View Synthesis",
   "tagline": "Synthesizing missing views to train a four-branch CNN on incomplete, imbalanced data."
