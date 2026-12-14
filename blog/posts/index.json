@@ -12,10 +12,10 @@
   "related": [
    "workelate"
   ],
-  "summary": "What WorkElate's hireathon in Bengaluru asked for, how it was scored, what each problem demanded technically, how hard it really was, and what I built and learned.",
+  "summary": "WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. What they demand, the questions, how I solved them in plain Python, and the results.",
   "series": "",
   "part": 0,
-  "minutes": 15,
+  "minutes": 18,
   "links": [
    "workelate"
   ]
