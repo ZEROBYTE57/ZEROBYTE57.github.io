@@ -16,6 +16,7 @@ On 13 December I took part in WorkElate's hireathon in Bengaluru, a hackathon ru
 | --- | --- |
 | **Organiser** | WorkElate, Bengaluru |
 | **Format** | Hireathon: a hackathon-style problem round used for hiring |
+| **When** | 13 December 2026, one day, with submissions closing at 6 pm |
 | **The problems** | Two: "Are the 12 buses booked?" and "Will Mira catch her bus?", plus four optional practice exercises |
 | **Required** | One problem. My entry was the bus booking; I solved Mira's problem and all four practice exercises too |
 | **Rules** | Any language, fully offline, no API key or AI model needed at run time |
