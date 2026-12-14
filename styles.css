@@ -283,6 +283,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .label::after { content: ""; flex: 0 0 48px; height: 1px; background: var(--border-strong); }
 .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.04em; }
 .section-title em { color: var(--accent-ink); font-size: 1.1em; }
+/* portfolio sections: the section name takes the big size and the tagline under it the small one */
+.sec-head .label { gap: 14px; font: 600 clamp(1.1rem, 1.7vw, 1.4rem)/1 var(--display); letter-spacing: .12em; color: var(--text); }
+.sec-head .label::after { display: none; }
+.label-num { font: 700 2.4em/1 "Syne", var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.2px var(--accent); }   /* the outlined section number */
+.sec-head .section-title { font-size: clamp(1.05rem, 1.5vw, 1.3rem); letter-spacing: -.01em; line-height: 1.35; }
 .sec-lede { color: var(--muted); margin-top: 12px; max-width: 60ch; }
 .updated { font-family: var(--mono); font-size: var(--fs-xs); }
 @media (max-width: 720px) { .section { padding-top: 60px; } }
