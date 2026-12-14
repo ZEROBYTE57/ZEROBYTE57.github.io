@@ -71,6 +71,32 @@ The hard part isn't any single rule. It's getting **all of them right at once**,
 
 For tools, the Python standard library was enough: `json`, `datetime` with time zones, and `unittest`.
 
+## Why these problems matter in real systems
+
+The stories are about buses, but the same demands show up in production software every day:
+
+| What the hireathon asked for | Where it matters in real systems |
+| --- | --- |
+| Answer only from what the person may see | Company chat assistants and search over internal documents must respect permissions, or they leak data across teams and customers |
+| Back every claim with a record | AI assistants that cite their sources instead of guessing, and audit trails that show why a decision was made |
+| Use only what was known at that minute | Finance, compliance and incident reviews all ask "what did we know, and when?" |
+| Match a login to exactly one person | HR, CRM and support systems where names repeat and email addresses change hands |
+| A repeated event changes nothing | Payment systems and message queues deliver some events twice. Without idempotency, a customer gets charged twice |
+| No stored answer can go stale | Cache invalidation, one of the classic causes of wrong answers in production |
+| Money in whole rupees, exact rounding | Billing and banking code, where floating-point drift and the wrong rounding rule become real money |
+| Say "unknown" instead of guessing | Any decision with a real cost: the person should go to the transport desk, not to the wrong gate |
+| Stay fast as data grows | Code that rescans every table works in a demo and times out in production |
+
+## The professional skills it tested
+
+Beyond the code, the day rewarded the habits that matter on a real team:
+
+- **Reading requirements carefully** and treating the guide like a contract, before writing any code.
+- **Prioritising under time pressure.** One problem was required. I finished it first, then solved the second and the practice exercises.
+- **Communicating clearly.** The judges scored a clear next step, and every answer had to explain itself to someone who isn't an engineer.
+- **Being honest about limits.** Measuring against a fair baseline, reporting what still needs a person, and saying "unknown" when the records don't settle it.
+- **Presenting the work**: one command to rerun it, the numbers, and one answer walked through with its evidence.
+
 ## How the hireathon worked
 
 Each participant got a kit with:
@@ -380,6 +406,10 @@ Both are fixed, with tests, and the official outputs didn't change. **A perfect 
 3. **Cache data, not answers.** Stale answers are the easiest way to fail a live-change test.
 4. **Say "I don't know" when the records don't settle it.** A null with a reason beats a confident guess.
 5. **Don't stop at a perfect checker score.** Test the cases the official data doesn't include.
+
+## Thank you
+
+Thank you to the WorkElate team for organising the hireathon and for a problem kit this carefully built. The stories were fun, the data was full of honest traps, and the scoring rewarded good engineering, not just a passing checker. It was a great day of building.
 
 ## Links
 
