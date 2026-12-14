@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T12:02:16+00:00",
+ "updated": "2026-12-14T07:25:55+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -11,7 +11,7 @@
   "gameCount": 24,
   "totalHours": 147.8,
   "linuxHours": 2.6,
-  "recentHours": 11.4,
+  "recentHours": 10.8,
   "recent": [
    {
     "appid": 1172470,
@@ -40,7 +40,7 @@
     "name": "Battlefield™ 6",
     "hours": 2.0,
     "last": 1796101975,
-    "hours2w": 0.9,
+    "hours2w": 0.3,
     "ach": [
      1,
      53
@@ -51,7 +51,7 @@
     "name": "Marvel Rivals",
     "hours": 1.8,
     "last": 1796024128,
-    "hours2w": 0.2,
+    "hours2w": 0.1,
     "ach": [
      1,
      49
