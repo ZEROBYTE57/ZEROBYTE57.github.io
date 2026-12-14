@@ -19,7 +19,6 @@ On 13 December I took part in WorkElate's hireathon in Bengaluru, a hackathon ru
 | **When** | 13 December 2026: building from 10:30 am to 6:00 pm (7.5 hours from receiving the problem statements), then wrap-up and presentations until 8 pm |
 | **The problems** | Two: "Are the 12 buses booked?" and "Will Mira catch her bus?", plus four optional practice exercises |
 | **Required** | One problem. My entry was the bus booking; I solved Mira's problem and all four practice exercises too |
-| **Rules** | Any language, fully offline, no API key or AI model needed at run time |
 | **My stack** | Python 3, standard library only (no packages to install) |
 | **Result** | 20/20 on the official checker for both problems at both company sizes (55,562 of 55,562 graded results correct), about 390× faster than a baseline that rescans every table |
 
@@ -31,8 +30,6 @@ The hireathon wasn't about knowing a trick or a particular library. It tested fo
 - **Logical reasoning**: reading long, precise rules and applying every condition at once, where one word ("accepted", "strictly before") changes the outcome.
 - **Problem solving**: breaking a vague real-world situation into small steps that can each be checked against the records.
 - **Judgement**: knowing when the data is enough to decide, and when the honest answer is "this can't be settled yet".
-
-The rest of this post shows what that looked like in practice.
 
 ## What the problems demand
 
@@ -105,7 +102,7 @@ The stories are about buses, but the same demands show up in production software
 Beyond the code, the day rewarded the habits that matter on a real team:
 
 - **Reading requirements carefully** and treating the guide like a contract, before writing any code.
-- **Prioritising under time pressure.** One problem was required. I finished it first, then solved the second and the practice exercises.
+- **Prioritising under time pressure.** One problem was required. My entry was the bus booking, and I solved Mira's problem and the practice exercises as well.
 - **Communicating clearly.** The judges scored a clear next step, and every answer had to explain itself to someone who isn't an engineer.
 - **Being honest about limits.** Measuring against a fair baseline, reporting what still needs a person, and saying "unknown" when the records don't settle it.
 - **Presenting the work**: one command to rerun it, the numbers, and one answer walked through with its evidence.
@@ -119,7 +116,7 @@ Each participant got a kit with:
 - **A list of questions**, each with a time and the person asking.
 - **A starter script and an official checker.** The checker grades your output file against hidden answer fingerprints.
 
-The task was to build an assistant that answers every question correctly, using only what the person asking was allowed to see at that moment, and proposes the next step. Every action is simulated: nothing may actually be sent, booked or signed.
+The task was to build an assistant that answers every question correctly, using only what the person asking was allowed to see at that moment, and proposes the next step.
 
 For the demo, the kit asked for:
 
@@ -223,7 +220,7 @@ Mira's story came with four optional exercises, each with its own data and check
 | --- | --- | --- |
 | **People** | Dev needs "Priya Rao" on R017. Which one? | Exact name matching within scope (organisation, route, active members, role). Two matches means ask, not guess |
 | **Memory** | At 8:58, what did the plan say at 8:43, without the note Mira deleted at 8:54? | Two clocks: the plan's time decides the facts, the request time decides what may be shown. Cached answers must be rechecked |
-| **Context** | Can Dev print the new gate sign? | Choosing evidence for an AI's context window under a budget of 800 units, with only approved and confirmed records allowed |
+| **Context** | Can Dev print the new gate sign? | Choosing which records go into Chief's answer under a budget of 800 units, with only approved and confirmed records allowed |
 | **Rush** | Can 9,800 people get their update by 9:05? | Scheduling on 24 workers: full updates (1.2 s) or basic ones (0.25 s), failed attempts with a 2 s retry wait, and app users served first, by 9:02 |
 
 ## My approach
