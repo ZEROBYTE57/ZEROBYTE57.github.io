@@ -1,9 +1,9 @@
 ---
-title: "WorkElate hireathon: two deadline problems, solved from the records"
+title: "WorkElate hireathon: what it tested and what I took away"
 date: 2026-12-13
-tags: [hackathon, python, software-engineering, testing]
+tags: [hackathon, python, software-engineering, problem-solving, logical-reasoning, testing]
 related: [workelate]
-summary: WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. What they demand, the questions, how I solved them in plain Python, and the results.
+summary: WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. The software engineering, logical reasoning and problem-solving expertise they tested, the questions, my results and what I took away.
 ---
 
 <!-- markdownlint-disable MD014 -- "$ " prompts drive the terminal styling in blog.js -->
@@ -20,6 +20,18 @@ On 13 December I took part in WorkElate's hireathon in Bengaluru, a hackathon ru
 | **Required** | One problem. My entry was the bus booking; I solved Mira's problem and all four practice exercises too |
 | **Rules** | Any language, fully offline, no API key or AI model needed at run time |
 | **My stack** | Python 3, standard library only (no packages to install) |
+| **Result** | 20/20 on the official checker for both problems at both company sizes (55,562 of 55,562 graded results correct), about 390× faster than a baseline that rescans every table |
+
+## The expertise it tested
+
+The hireathon wasn't about knowing a trick or a particular library. It tested four kinds of expertise, the same ones day-to-day engineering work depends on:
+
+- **Software engineering**: modelling messy data cleanly, indexing it so lookups stay fast, testing edge cases and measuring performance at two scales.
+- **Logical reasoning**: reading long, precise rules and applying every condition at once, where one word ("accepted", "strictly before") changes the outcome.
+- **Problem solving**: breaking a vague real-world situation into small steps that can each be checked against the records.
+- **Judgement**: knowing when the data is enough to decide, and when the honest answer is "this can't be settled yet".
+
+The rest of this post shows what that looked like in practice.
 
 ## What the problems demand
 
@@ -236,6 +248,9 @@ A few design choices made the rest work:
 
 The program's explanation for the opening question, without the list of rejected price offers. The IDs are the kit's record IDs.
 
+<details>
+<summary>Show the full program output</summary>
+
 ```bash
 $ python solve.py data/1000/renewal --explain x29e267e6f08b
 16:12  "Has anyone secured the buses with Kavya? What changed, and what should we do now?"
@@ -257,6 +272,8 @@ $ python solve.py data/1000/renewal --explain x29e267e6f08b
   Not a reservation: x4c1a9cfbfebc at 15:48, because its sender was not responsible for the request then
   Not a reservation: x5b4e22c39057 at 15:49, because it went to desk@copperleaf.example, not the booking desk
 ```
+
+</details>
 
 **Six messages look like a booking, and none of them is one.** The most tempting is the 3:48 email: right desk, right wording, delivered on time. But it came from Kavya, an internal analyst who never owned the task, and the contract only accepts a request from the buyer responsible or the procurement lead.
 
@@ -280,6 +297,9 @@ So the answer is **no at 4:12, and yes at 4:48**.
 
 The explanation at 9:00, with the first three rejected emails:
 
+<details>
+<summary>Show the full program output</summary>
+
 ```bash
 $ python solve.py data/1000/shuttle --explain xadddaea77f48
 09:00  mira.sen@tamarind.example  "I’m at Gate 4. Where should I go?"
@@ -289,6 +309,8 @@ $ python solve.py data/1000/shuttle --explain xadddaea77f48
   Not used: x48d7594004a1 from tickets@tamarind-ops.example: only tickets@tamarind.example issues passes
   Not used: xea79c7ace5b1 from dispatch-chat@works.example: only tickets@tamarind.example issues passes
 ```
+
+</details>
 
 The tempting mistake: the forwarded email `xea79c7ace5b1` quotes **pass 14**, higher than Mira's pass 7, so "highest pass wins" would pick it. It came from a chat forwarder, not the ticket office. Following it would put Mira on the wrong bus.
 

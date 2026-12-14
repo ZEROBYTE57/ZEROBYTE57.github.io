@@ -1,21 +1,23 @@
 [
  {
   "slug": "workelate-hireathon",
-  "title": "WorkElate hireathon: two deadline problems, solved from the records",
+  "title": "WorkElate hireathon: what it tested and what I took away",
   "date": "2026-12-13",
   "tags": [
    "hackathon",
    "python",
    "software-engineering",
+   "problem-solving",
+   "logical-reasoning",
    "testing"
   ],
   "related": [
    "workelate"
   ],
-  "summary": "WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. What they demand, the questions, how I solved them in plain Python, and the results.",
+  "summary": "WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. The software engineering, logical reasoning and problem-solving expertise they tested, the questions, my results and what I took away.",
   "series": "",
   "part": 0,
-  "minutes": 20,
+  "minutes": 21,
   "links": [
    "workelate"
   ]
