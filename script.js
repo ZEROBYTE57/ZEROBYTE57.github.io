@@ -32,7 +32,9 @@ const updateBar = () => {
   bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
 };
 addEventListener("scroll", updateBar, { passive: true });
-updateBar();
+// first value once the page has loaded: reading the page height earlier forces a full layout while it is still loading
+bar.style.transform = "scaleX(0)";
+addEventListener("load", updateBar, { once: true });
 
 // Typing effect for the role line.
 const typed = document.getElementById("typed");
@@ -154,7 +156,7 @@ if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { const a 
   dock.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => set(false)));
   document.addEventListener("click", (e) => { if (!dock.contains(e.target)) set(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-  addEventListener("resize", () => { if (innerWidth > 920) set(false); }, { passive: true });
+  addEventListener("resize", () => { if (dock.classList.contains("open") && innerWidth > 920) set(false); }, { passive: true });
 })();
 
 // Linux env terminal: types each command, then reveals its output (static if reduced motion).
@@ -187,7 +189,7 @@ if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { const a 
   fab.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   document.body.append(fab);
   const onScroll = () => fab.classList.toggle("show", scrollY > 700);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("load", onScroll, { once: true });   // reading scrollY while loading forces a layout
 })();
 
 
@@ -198,7 +200,12 @@ if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { const a 
   if (!cv || !src) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ctx = cv.getContext("2d");
-  const img = new Image(); img.crossOrigin = "anonymous"; img.src = src.src;
+  const img = new Image(); img.crossOrigin = "anonymous";
+  // Start once the page has loaded and the browser is idle: decoding the picture and the first frames then never
+  // hold up the page (the static portrait shows until the dots take over).
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  const begin = () => idle(() => { img.src = src.src; }, { timeout: 1500 });
+  if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
   let W = 0, H = 0, dpr = 1, dots = [], dust = [], accent = "#45b5c2", dark = true, running = false, visible = true, raf = 0, t0 = performance.now();
   const mouse = { x: -1e4, y: -1e4 };
   const readAccent = () => {
@@ -352,7 +359,7 @@ if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { const a 
     const near = beyond && beyond.getBoundingClientRect().top < innerHeight * 0.9;
     dock.classList.toggle("show", past && !near);
   };
-  addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); update();
+  addEventListener("scroll", update, { passive: true }); addEventListener("resize", () => requestAnimationFrame(update)); addEventListener("load", update, { once: true });   // not while loading: it would force a layout
 })();
 
 // Footer prompt: types "cd ~/404-realm" when the footer comes into view.
