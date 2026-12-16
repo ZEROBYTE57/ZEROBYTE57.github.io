@@ -74,6 +74,10 @@
 .post-card .chip-tag:hover, .post-card .chip-tag:has(a[aria-current]) { border-color: var(--accent); color: var(--accent-ink); }
 .post-card .chip-tag:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .post-card .chip-tag a:focus-visible { outline: none; }
+@media (hover: none) {   /* a tap on a card rings the whole card, along its rounded corners, not just the title link */
+  .post-card .card-link:active { outline: none; }
+  .post-card:has(.card-link:active) { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+}
 .post-card time { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); padding-top: 4px; }
 .post-card h3 { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; }
 .post-card:hover h3 { color: var(--accent-ink); }

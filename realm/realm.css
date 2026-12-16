@@ -33,6 +33,15 @@ a { color: var(--sky); }
 img { max-width: 100%; display: block; }
 h1, h2, h3, p { margin: 0; }
 ::selection { background: var(--rog); color: var(--ink); }
+/* Taps on phones: the browser's own highlight is a square-cornered blue box, so it is turned off and replaced by a
+   soft ring that follows the tapped element's curves (an element without rounding of its own gets soft corners).
+   Drag-selecting no longer paints pictures and canvases as blue blocks; text still selects as before. */
+html { -webkit-tap-highlight-color: transparent; }
+img, svg, canvas, video { -webkit-user-select: none; user-select: none; }
+@media (hover: none) {
+  :where(a, button, summary, label, [role="button"]):active { border-radius: 10px; }   /* elements without rounding of their own; no specificity, so own rounding wins */
+  :where(a, button, summary, label, [role="button"]):active { outline: 2px solid color-mix(in srgb, var(--rog) 55%, transparent); outline-offset: 2px; }
+}
 :focus-visible { outline: 2px solid var(--rog); outline-offset: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 @media (max-width: 640px) { .wrap { padding: 0 16px; } body { font-size: 16px; } }

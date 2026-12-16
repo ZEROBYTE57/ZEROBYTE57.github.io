@@ -65,6 +65,15 @@ h1, h2, h3 { line-height: 1.15; }
 h2:not(.section-title):not(.cp-title), h3 { font-family: var(--display); }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 ::selection { background: var(--accent-soft); color: var(--text); }
+/* Taps on phones: the browser's own highlight is a square-cornered blue box, so it is turned off and replaced by a
+   soft ring that follows the tapped element's curves (an element without rounding of its own gets soft corners).
+   Drag-selecting no longer paints pictures and canvases as blue blocks; text still selects as before. */
+html { -webkit-tap-highlight-color: transparent; }
+img, svg, canvas, video { -webkit-user-select: none; user-select: none; }
+@media (hover: none) {
+  :where(a, button, summary, label, [role="button"]):active { border-radius: 10px; }   /* elements without rounding of their own; no specificity, so own rounding wins */
+  :where(a, button, summary, label, [role="button"]):active { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+}
 .mono { font-family: var(--mono); }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 600px) { .wrap { padding: 0 16px; } body { font-size: var(--fs-base); } }
