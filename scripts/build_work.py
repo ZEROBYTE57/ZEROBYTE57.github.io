@@ -22,6 +22,29 @@ THEME = ('<button class="theme-toggle" id="themeToggle" type="button" aria-label
          '<svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>')
 
 
+def jpg_size(path):
+    """(width, height) of a JPEG, read from its frame header (no image library needed)."""
+    b = path.read_bytes(); i = 2
+    while i < len(b):
+        if b[i] != 0xFF: i += 1; continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2): return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    return None
+
+
+def fig_img(f):
+    """src/srcset/size attributes for a figure: the WebP copies (full width and 900px) when they exist, else the file
+    itself; width and height let the browser reserve the space before the picture loads (no layout shift)."""
+    src, stem = WORK.parent / "assets/img/work" / f, f.rsplit(".", 1)[0]
+    size = jpg_size(src) if f.lower().endswith((".jpg", ".jpeg")) else None
+    dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+    if (src.parent / f"{stem}.webp").exists() and (src.parent / f"{stem}-900.webp").exists() and size:
+        return (f'src="../assets/img/work/{stem}.webp" srcset="../assets/img/work/{stem}-900.webp 900w, ../assets/img/work/{stem}.webp {size[0]}w" '
+                f'sizes="(max-width: 960px) 100vw, 860px"{dims}')
+    return f'src="../assets/img/work/{f}"{dims}'
+
+
 def page(title, desc, url, body, og="og-portfolio.jpg"):
     return f"""<!doctype html>
 <html lang="en">
@@ -85,7 +108,7 @@ def page(title, desc, url, body, og="og-portfolio.jpg"):
         <span class="sb-seg sb-copy">© <span id="year">2026</span> Devisetty Lakshmi Srinivas</span>
         <span class="sb-fill" aria-hidden="true"></span>
         <a class="sb-seg sb-link" href="../blog/">blog ↗</a>
-        <a class="sb-seg foot-prompt" href="../realm/" aria-label="Go to 404 Realm"><span class="fp-p" aria-hidden="true">$</span> <span class="fp-cmd" aria-hidden="true">cd ~/404-realm</span><span class="fp-cursor" aria-hidden="true"></span></a>
+        <a class="sb-seg foot-prompt" href="../realm/" aria-label="cd ~/404-realm: go to the 404 Realm"><span class="fp-p" aria-hidden="true">$</span> <span class="fp-cmd" aria-hidden="true">cd ~/404-realm</span><span class="fp-cursor" aria-hidden="true"></span></a>
         <a class="sb-seg sb-link" href="#main">top ↑</a>
       </div>
     </div>
@@ -119,7 +142,7 @@ def project_page(i, p):
     figs = ""
     if p["figures"]:
         figs = '<section class="cs-sec" id="figures"><h2>Figures</h2>' + "".join(
-            f'<figure class="tile cs-fig"><a href="../assets/img/work/{f}" target="_blank" rel="noopener"><img src="../assets/img/work/{f}" alt="{escape(c)}" loading="lazy" decoding="async" /></a><figcaption>{escape(c)}</figcaption></figure>'
+            f'<figure class="tile cs-fig"><a href="../assets/img/work/{f}" target="_blank" rel="noopener"><img {fig_img(f)} alt="{escape(c)}" loading="lazy" decoding="async" /></a><figcaption>{escape(c)}</figcaption></figure>'
             for f, c in p["figures"]) + "</section>"
     # Posts listed in related_posts, plus every post that names this project (front-matter
     # `related` or a [[wikilink]]), so the blog and the case study always link both ways.

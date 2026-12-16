@@ -28,13 +28,15 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zerobyte57.github.io/#website", "url": "https://zerobyte57.github.io/", "name": "Devisetty Lakshmi Srinivas", "alternateName": ["Lakshmi Srinivas Devisetty", "zerobyte57"], "inLanguage": "en", "publisher": {"@id": "https://zerobyte57.github.io/#person"}}, {"@type": "ProfilePage", "@id": "https://zerobyte57.github.io/#profile", "url": "https://zerobyte57.github.io/", "name": "Devisetty Lakshmi Srinivas · AI Engineer", "isPartOf": {"@id": "https://zerobyte57.github.io/#website"}, "mainEntity": {"@id": "https://zerobyte57.github.io/#person"}}, {"@type": "Person", "@id": "https://zerobyte57.github.io/#person", "name": "Devisetty Lakshmi Srinivas", "givenName": "Lakshmi Srinivas", "familyName": "Devisetty", "alternateName": ["Lakshmi Srinivas Devisetty", "Lakshmi Srinivas D", "D. Lakshmi Srinivas", "Lakshmi Srinivas", "ZEROBYTE57", "Voidsorrow"], "url": "https://zerobyte57.github.io/", "image": "https://zerobyte57.github.io/assets/img/photo.jpg", "jobTitle": "AI Engineer and Data Scientist", "description": "M.Tech graduate in Artificial Intelligence and Machine Learning building computer vision, graph neural network and NLP models.", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham"}, "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"}, "knowsAbout": ["Machine learning", "Deep learning", "Computer vision", "Graph neural networks", "Natural language processing", "Explainable AI", "PyTorch", "Linux"], "sameAs": ["https://github.com/ZEROBYTE57", "https://linkedin.com/in/srinivas57d", "https://x.com/voidsorrow57"], "mainEntityOfPage": {"@id": "https://zerobyte57.github.io/#profile"}}]}</script>
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
   <link rel="preload" href="assets/fonts/geist-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/space-grotesk-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/syne-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/site.css" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/js/konami.css" />
-  <link rel="stylesheet" href="assets/js/depth3d.css" />
+  <link rel="stylesheet" href="assets/js/konami.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/js/depth3d.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="assets/js/konami.css" /><link rel="stylesheet" href="assets/js/depth3d.css" /></noscript>
   <script>
     // Apply saved theme before paint to avoid a flash.
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -123,7 +125,7 @@
                   <circle cx="110" cy="280" r="7"/><circle cx="210" cy="280" r="7"/>
                 </g>
               </svg>
-              <div class="avatar-wrap"><img class="avatar" src="assets/img/voidsorrow-256.png" alt="" width="120" height="120" /></div>
+              <div class="avatar-wrap"><img class="avatar" src="assets/img/voidsorrow-240.webp" alt="" width="120" height="120" decoding="async" /></div>
             </div>
             <canvas class="particles"></canvas>
             <span class="float-chip c1">PyTorch</span>
@@ -634,7 +636,7 @@
         <span class="sb-seg sb-copy">© <span id="year">2026</span> Devisetty Lakshmi Srinivas</span>
         <span class="sb-fill" aria-hidden="true"></span>
         <a class="sb-seg sb-link" href="blog/">blog ↗</a>
-        <a class="sb-seg foot-prompt" href="realm/" aria-label="Go to 404 Realm"><span class="fp-p" aria-hidden="true">$</span> <span class="fp-cmd" aria-hidden="true">cd ~/404-realm</span><span class="fp-cursor" aria-hidden="true"></span></a>
+        <a class="sb-seg foot-prompt" href="realm/" aria-label="cd ~/404-realm: go to the 404 Realm"><span class="fp-p" aria-hidden="true">$</span> <span class="fp-cmd" aria-hidden="true">cd ~/404-realm</span><span class="fp-cursor" aria-hidden="true"></span></a>
         <a class="sb-seg sb-link" href="#top">top ↑</a>
       </div>
     </div>

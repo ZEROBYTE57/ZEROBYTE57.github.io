@@ -337,10 +337,10 @@ if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { const a 
   const dock = document.createElement("nav");
   dock.className = "explore-dock"; dock.setAttribute("aria-label", "Blog and 404 Realm");
   dock.innerHTML =
-    '<a class="ed-btn ed-blog" href="blog/"><span class="ed-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h6M8 11h6"/></svg><b class="ed-count" id="edCount" hidden></b></span>' +
+    '<a class="ed-btn ed-blog" href="blog/" aria-label="Blog"><span class="ed-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h6M8 11h6"/></svg><b class="ed-count" id="edCount" hidden></b></span>' +
       '<span class="ed-text">Blog<small id="edCountLabel">articles</small></span></a>' +
     '<span class="ed-sep" aria-hidden="true"></span>' +
-    '<a class="ed-btn ed-realm" href="realm/"><span class="ed-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg><i class="ed-live" aria-hidden="true"></i></span>' +
+    '<a class="ed-btn ed-realm" href="realm/" aria-label="404 Realm"><span class="ed-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg><i class="ed-live" aria-hidden="true"></i></span>' +
       '<span class="ed-text">404 Realm<small>● live</small></span></a>';
   document.body.append(dock);
   fetch("blog/posts/index.json").then((r) => r.json()).then((p) => {

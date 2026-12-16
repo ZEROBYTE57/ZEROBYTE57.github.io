@@ -257,6 +257,9 @@ img, svg, canvas, video { -webkit-user-select: none; user-select: none; }
 
 /* Hero entrance */
 .hero-grid > * { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+/* the intro text slides in without fading, so it shows (and counts as painted) from the first frame */
+.hero-grid > .intro { animation-name: slide-in; }
+@keyframes slide-in { from { transform: translateY(18px); } }
 .hero-grid > :nth-child(2) { animation-delay: .1s; }
 .hero-grid > :nth-child(3) { animation-delay: .2s; }
 .hero-grid > :nth-child(4) { animation-delay: .27s; }
