@@ -2,7 +2,7 @@
 title: "WorkElate hireathon: what it tested and what I took away"
 date: 2026-12-13
 tags: [hackathon, python, software-engineering, problem-solving, logical-reasoning, testing]
-related: [workelate]
+related: []
 summary: WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. The software engineering, logical reasoning and problem-solving expertise they tested, the questions, my results and what I took away.
 ---
 
@@ -436,6 +436,6 @@ Thank you to the WorkElate team for organising the hireathon and for a problem k
 - [Code for both problems on GitHub](https://github.com/ZEROBYTE57/workelate-renewal)
 - [Demo: are the 12 buses booked?](https://zerobyte57.github.io/workelate-renewal/)
 - [Demo: will Mira catch her bus?](https://zerobyte57.github.io/workelate-renewal/mira.html)
-- [[workelate|Case study on my portfolio]]
+- [Hackathons and competitions on my portfolio](https://zerobyte57.github.io/#competitions)
 
 All people, companies and records in the problems are fictional, from WorkElate's participant kit.

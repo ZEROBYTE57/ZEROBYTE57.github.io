@@ -11,16 +11,12 @@
    "logical-reasoning",
    "testing"
   ],
-  "related": [
-   "workelate"
-  ],
+  "related": [],
   "summary": "WorkElate's hireathon in Bengaluru, two deadline problems built on conflicting company records. The software engineering, logical reasoning and problem-solving expertise they tested, the questions, my results and what I took away.",
   "series": "",
   "part": 0,
   "minutes": 21,
-  "links": [
-   "workelate"
-  ]
+  "links": []
  },
  {
   "slug": "evaluation-metrics-guide",

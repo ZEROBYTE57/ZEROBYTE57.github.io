@@ -30,13 +30,5 @@
     "url": "https://github.com/ZEROBYTE57/intelunnati_INTEL-Trio",
     "page": "../work/yolov3.html",
     "topics": ["machine-learning", "computer-vision", "object-detection", "pytorch"]
-  },
-  {
-    "id": "workelate",
-    "title": "Evidence-Grounded Decision-Support Assistants",
-    "summary": "WorkElate hireathon: two deadline questions answered only from the records that prove them, in plain Python.",
-    "url": "https://github.com/ZEROBYTE57/workelate-renewal",
-    "page": "../work/workelate.html",
-    "topics": ["hackathon", "python", "software-engineering", "testing"]
   }
 ]
