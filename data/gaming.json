@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:33:32+00:00",
+ "updated": "2026-12-25T04:56:31+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -251,7 +251,7 @@
     "last": 1786043094,
     "ach": [
      0,
-     67
+     70
     ]
    },
    {
@@ -327,7 +327,7 @@
   ],
   "achievements": {
    "unlocked": 73,
-   "total": 1214,
+   "total": 1217,
    "perfect": 1,
    "games": 18,
    "latest": {
