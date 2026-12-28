@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:07:32+00:00",
+ "updated": "2026-12-28T15:46:22+00:00",
  "steam": {
   "name": "VOIDSORROW57",
   "avatar": "https://avatars.steamstatic.com/95409102e7bb4b1c0a57aabe4185e2a08b443ec1_full.jpg",
@@ -11,20 +11,8 @@
   "gameCount": 24,
   "totalHours": 148.0,
   "linuxHours": 2.6,
-  "recentHours": 0.2,
-  "recent": [
-   {
-    "appid": 1172470,
-    "name": "Apex Legends",
-    "hours": 14.6,
-    "last": 1797239987,
-    "hours2w": 0.2,
-    "ach": [
-     4,
-     12
-    ]
-   }
-  ],
+  "recentHours": 0.0,
+  "recent": [],
   "top": [
    {
     "appid": 1091500,
@@ -345,7 +333,7 @@
    "2767030": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1798186226",
    "578080": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
    "1091500": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
-   "359550": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/f9fa77ab29e5e5b1f034ef5ab74858cdfba05e00/header_alt_assets_30.jpg?t=1797341176",
+   "359550": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/f9fa77ab29e5e5b1f034ef5ab74858cdfba05e00/header_alt_assets_31.jpg?t=1797341176",
    "2561580": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2561580/header.jpg?t=1750952943"
   }
  },
